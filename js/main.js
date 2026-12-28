@@ -1,80 +1,142 @@
 /**
  * HIMANSHU MISHRA — CINEMATIC PORTFOLIO ENGINE
  * Architecture:
- * 0. Minimalist Boot & Texture Preloader
- * 1. Hero Atmospheric Embers & Volumetric Light Canvas
- * 2. Web Audio API Cinematic Synthesizer
- * 3. Scene 02: 3D Perspective Tilt on Tech Monoliths
- * 4. Scene 03: Chrono Time Machine Engine (2024–2029)
- * 5. Scene 04 & 05: Modals, Vero Simulator & Lightbox
- * 6. Mobile Drawer & Navigation Smooth Anchor
+ * 0. Boot & Readiness Preloader
+ * 1. Hero Atmospheric Embers Canvas (Sprite-Cached, DPR-Aware, Viewport-Paused)
+ * 2. Web Audio API Cinematic Synthesizer (Race-Safe)
+ * 3. Scene 02: 3D Perspective Tilt + Cursor Spotlight + Synaptic Canvas
+ * 4. Scene 03: Chrono Time Machine Engine (2024–2029, Keyboard Accessible)
+ * 5. Scene 04 & 05: Accessible Modal System + Vero Simulator + Copy Email
+ * 6. Scroll Progress, Hero Parallax, Scroll-Reveal & Scroll-Spy Navigation
  */
 
-// --- 0. Minimalist Boot & Asset Preloader ---
+import { AIPlayground } from './playground.js';
+import { NeuralCanvas } from './neural-canvas.js';
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// --- 0. Minimalist Boot & Readiness Preloader ---
 function initBootSequence() {
   const bootVeil = document.getElementById('bootVeil');
   const bootFill = document.getElementById('bootFill');
   const bootPercent = document.getElementById('bootPercent');
 
-  if (!bootVeil || !bootFill) return;
-
-  let progress = 0;
-  const targetDuration = 450; // ms
-  const interval = 25;
-  const step = 100 / (targetDuration / interval);
-
-  const timer = setInterval(() => {
-    progress += step;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(timer);
-      bootFill.style.width = '100%';
-      if (bootPercent) bootPercent.textContent = '100%';
-
-      setTimeout(() => {
-        bootVeil.classList.add('boot-hidden');
-        document.body.classList.add('is-ready');
-        // Animate SVG rule in header
-        const rule = document.getElementById('hdrRulePath');
-        if (rule) rule.style.strokeDashoffset = '0';
-      }, 200);
-    } else {
-      bootFill.style.width = `${Math.floor(progress)}%`;
-      if (bootPercent) bootPercent.textContent = `${Math.floor(progress)}%`;
+  const finishBoot = () => {
+    document.body.classList.add('is-ready');
+    if (bootVeil) {
+      bootVeil.classList.add('boot-hidden');
     }
-  }, interval);
+  };
+
+  if (!bootVeil || !bootFill || prefersReducedMotion) {
+    finishBoot();
+    return;
+  }
+
+  let pageLoaded = document.readyState === 'complete';
+  window.addEventListener('load', () => {
+    pageLoaded = true;
+  }, { once: true });
+
+  const start = performance.now();
+  const minDuration = 360;
+  const maxDuration = 950;
+
+  function tick(now) {
+    const elapsed = now - start;
+    const targetProgress = Math.min(100, (elapsed / minDuration) * 100);
+    const displayProgress = pageLoaded || elapsed >= maxDuration
+      ? targetProgress
+      : Math.min(92, targetProgress);
+
+    const rounded = Math.floor(displayProgress);
+    bootFill.style.width = `${rounded}%`;
+    if (bootPercent) bootPercent.textContent = `${rounded}%`;
+
+    if (displayProgress >= 100) {
+      setTimeout(finishBoot, 140);
+      return;
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
 }
 
-// --- 1. Hero Atmospheric Embers & Light Canvas ---
+// --- 1. Hero Atmospheric Embers Canvas (Sprite-Cached for 60fps) ---
+function createEmberSprite(rgb, glowRgb) {
+  const size = 48;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const c = off.getContext('2d');
+  const half = size / 2;
+
+  const grad = c.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, `rgba(${rgb}, 1)`);
+  grad.addColorStop(0.28, `rgba(${glowRgb}, 0.65)`);
+  grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+
+  c.fillStyle = grad;
+  c.beginPath();
+  c.arc(half, half, half, 0, Math.PI * 2);
+  c.fill();
+  return off;
+}
+
 function initHeroCanvas() {
   const canvas = document.getElementById('heroCanvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width, height;
-  let particles = [];
-  const particleCount = 75;
+  if (!ctx) return;
 
-  const mouse = {
-    x: window.innerWidth / 2,
-    y: window.innerHeight / 2,
-    tx: window.innerWidth / 2,
-    ty: window.innerHeight / 2
-  };
+  const crimsonSprite = createEmberSprite('255, 110, 90', '222, 27, 28');
+  const amberSprite = createEmberSprite('255, 220, 150', '255, 160, 60');
+
+  let width = 0;
+  let height = 0;
+  let bgGradient = null;
+  let rafId = null;
+  let resizeTimer = null;
+  let isTabActive = !document.hidden;
+  let isHeroVisible = true;
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  function buildGradient() {
+    bgGradient = ctx.createRadialGradient(
+      width * 0.5,
+      height * 0.46,
+      20,
+      width * 0.5,
+      height * 0.46,
+      Math.max(width, height) * 0.52
+    );
+    bgGradient.addColorStop(0, 'rgba(222, 27, 28, 0.2)');
+    bgGradient.addColorStop(0.45, 'rgba(18, 10, 12, 0.55)');
+    bgGradient.addColorStop(1, 'rgba(0, 0, 0, 0.96)');
+  }
 
   function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (mouse.tx === 0 && mouse.ty === 0) {
+      mouse.x = mouse.tx = width / 2;
+      mouse.y = mouse.ty = height / 2;
+    }
+
+    buildGradient();
   }
-  resize();
-  window.addEventListener('resize', resize);
 
-  window.addEventListener('mousemove', (e) => {
-    mouse.tx = e.clientX;
-    mouse.ty = e.clientY;
-  });
-
-  // Particle Class
   class Ember {
     constructor() {
       this.reset(true);
@@ -82,13 +144,14 @@ function initHeroCanvas() {
 
     reset(initial = false) {
       this.x = Math.random() * width;
-      this.y = initial ? Math.random() * height : height + 10;
-      this.size = Math.random() * 2.2 + 0.6;
-      this.speedY = Math.random() * 0.7 + 0.25;
-      this.speedX = (Math.random() - 0.5) * 0.4;
-      this.opacity = Math.random() * 0.7 + 0.2;
-      this.hue = Math.random() > 0.4 ? 0 : 35; // Red or Warm Amber
-      this.life = Math.random() * 200 + 100;
+      this.y = initial ? Math.random() * height : height + 12;
+      this.size = Math.random() * 2.2 + 0.8;
+      this.spriteSize = this.size * 10;
+      this.speedY = Math.random() * 0.65 + 0.22;
+      this.speedX = (Math.random() - 0.5) * 0.35;
+      this.opacity = Math.random() * 0.68 + 0.24;
+      this.isCrimson = Math.random() > 0.38;
+      this.life = Math.random() * 220 + 120;
       this.age = 0;
     }
 
@@ -97,79 +160,115 @@ function initHeroCanvas() {
       this.y -= this.speedY;
       this.x += this.speedX;
 
-      // React subtly to mouse pointer
       const dx = this.x - mouse.x;
       const dy = this.y - mouse.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 180) {
-        this.x += (dx / dist) * 0.6;
-        this.y += (dy / dist) * 0.6;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < 180 * 180 && distSq > 1) {
+        const dist = Math.sqrt(distSq);
+        this.x += (dx / dist) * 0.55;
+        this.y += (dy / dist) * 0.55;
       }
 
-      if (this.y < -20 || this.age > this.life) {
+      if (this.y < -24 || this.age > this.life) {
         this.reset();
       }
     }
 
     draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.hue === 0 
-        ? `rgba(222, 27, 28, ${this.opacity})` 
-        : `rgba(255, 160, 60, ${this.opacity * 0.9})`;
-      ctx.shadowBlur = this.size * 5;
-      ctx.shadowColor = this.hue === 0 ? 'rgba(255, 42, 43, 0.8)' : 'rgba(255, 160, 60, 0.7)';
-      ctx.fill();
+      const sprite = this.isCrimson ? crimsonSprite : amberSprite;
+      const lifeFade = Math.min(1, this.age / 25, (this.life - this.age) / 35);
+      ctx.globalAlpha = Math.max(0, this.opacity * lifeFade);
+      const half = this.spriteSize / 2;
+      ctx.drawImage(sprite, this.x - half, this.y - half, this.spriteSize, this.spriteSize);
     }
   }
 
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Ember());
+  resize();
+  const particleCount = width < 768 ? 42 : 70;
+  const particles = Array.from({ length: particleCount }, () => new Ember());
+
+  function drawFrame() {
+    mouse.x += (mouse.tx - mouse.x) * 0.06;
+    mouse.y += (mouse.ty - mouse.y) * 0.06;
+
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, width, height);
+
+    for (const p of particles) {
+      if (!prefersReducedMotion) p.update();
+      p.draw();
+    }
+    ctx.globalAlpha = 1;
   }
 
   function render() {
-    // Smooth mouse damping
-    mouse.x += (mouse.tx - mouse.x) * 0.05;
-    mouse.y += (mouse.ty - mouse.y) * 0.05;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Dynamic volumetric gradient centered near subject
-    const grad = ctx.createRadialGradient(
-      width * 0.5, height * 0.48, 20,
-      width * 0.5, height * 0.48, width * 0.45
-    );
-    grad.addColorStop(0, 'rgba(222, 27, 28, 0.16)');
-    grad.addColorStop(0.5, 'rgba(10, 10, 14, 0.5)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0.95)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Render embers
-    for (let p of particles) {
-      p.update();
-      p.draw();
+    if (!isTabActive || !isHeroVisible || prefersReducedMotion) {
+      rafId = null;
+      return;
     }
-
-    requestAnimationFrame(render);
+    drawFrame();
+    rafId = requestAnimationFrame(render);
   }
 
-  render();
+  function syncLoop() {
+    if (prefersReducedMotion) return;
+    if (isTabActive && isHeroVisible) {
+      if (!rafId) rafId = requestAnimationFrame(render);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      if (prefersReducedMotion || !isHeroVisible) drawFrame();
+    }, 150);
+  }, { passive: true });
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse.tx = e.clientX;
+    mouse.ty = e.clientY;
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    isTabActive = !document.hidden;
+    syncLoop();
+  });
+
+  drawFrame();
+  if (!prefersReducedMotion) {
+    rafId = requestAnimationFrame(render);
+  }
+
+  return {
+    setHeroVisibility(visible) {
+      isHeroVisible = visible;
+      syncLoop();
+    }
+  };
 }
 
-// --- 2. Web Audio API Cinematic Synthesizer ---
+// --- 2. Web Audio API Cinematic Synthesizer (Race-Safe) ---
 class CinematicSoundEngine {
   constructor() {
     this.ctx = null;
     this.enabled = false;
     this.droneGain = null;
+    this.droneOsc = null;
+    this.droneStopTimer = null;
   }
 
   init() {
     if (this.ctx) return;
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    this.ctx = new AudioContext();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    this.ctx = new AudioCtx();
   }
 
   toggle() {
@@ -177,102 +276,128 @@ class CinematicSoundEngine {
     if (!this.ctx) return false;
 
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
 
     this.enabled = !this.enabled;
-
     if (this.enabled) {
       this.startAmbientDrone();
-      this.playChime(440, 0.1, 0.2);
+      this.playChime(440, 0.08, 0.22);
     } else {
       this.stopAmbientDrone();
     }
-
     return this.enabled;
   }
 
   startAmbientDrone() {
-    if (!this.ctx || this.droneGain) return;
+    if (!this.ctx) return;
+    clearTimeout(this.droneStopTimer);
+
+    if (this.droneGain) {
+      const now = this.ctx.currentTime;
+      this.droneGain.gain.cancelScheduledValues(now);
+      this.droneGain.gain.setTargetAtTime(0.04, now, 0.5);
+      return;
+    }
+
     try {
+      const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const osc2 = this.ctx.createOscillator();
-      this.droneGain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
 
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(55, this.ctx.currentTime); // Low A
-
+      osc.frequency.setValueAtTime(55, now);
       osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(55.5, this.ctx.currentTime); // Slight detune for slow beat
+      osc2.frequency.setValueAtTime(55.5, now);
 
-      const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(140, this.ctx.currentTime);
+      filter.frequency.setValueAtTime(140, now);
 
-      this.droneGain.gain.setValueAtTime(0, this.ctx.currentTime);
-      this.droneGain.gain.linearRampToValueAtTime(0.045, this.ctx.currentTime + 3);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.04, now + 2.4);
 
       osc.connect(filter);
       osc2.connect(filter);
-      filter.connect(this.droneGain);
-      this.droneGain.connect(this.ctx.destination);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
 
       osc.start();
       osc2.start();
       this.droneOsc = [osc, osc2];
-    } catch (e) {
-      console.warn('Audio drone error', e);
+      this.droneGain = gain;
+    } catch {
+      // Gracefully ignore blocked autoplay / audio context errors
     }
   }
 
   stopAmbientDrone() {
-    if (this.droneGain && this.ctx) {
-      this.droneGain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.8);
-      setTimeout(() => {
-        if (this.droneOsc) {
-          this.droneOsc.forEach(o => { try { o.stop(); } catch(e){} });
-          this.droneOsc = null;
-        }
+    if (!this.droneGain || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const gainToStop = this.droneGain;
+    const oscsToStop = this.droneOsc;
+
+    gainToStop.gain.cancelScheduledValues(now);
+    gainToStop.gain.setValueAtTime(gainToStop.gain.value, now);
+    gainToStop.gain.linearRampToValueAtTime(0, now + 0.65);
+
+    clearTimeout(this.droneStopTimer);
+    this.droneStopTimer = setTimeout(() => {
+      if (this.enabled) return;
+      if (oscsToStop) {
+        oscsToStop.forEach((o) => {
+          try { o.stop(); } catch { /* already stopped */ }
+        });
+      }
+      if (this.droneGain === gainToStop) {
         this.droneGain = null;
-      }, 850);
-    }
+        this.droneOsc = null;
+      }
+    }, 750);
   }
 
   playClick() {
     if (!this.enabled || !this.ctx) return;
     try {
+      const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, this.ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.035);
+      osc.frequency.setValueAtTime(1200, now);
+      osc.frequency.exponentialRampToValueAtTime(300, now + 0.035);
 
-      gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.035);
+      gain.gain.setValueAtTime(0.022, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
 
       osc.connect(gain);
       gain.connect(this.ctx.destination);
-      osc.start();
-      osc.stop(this.ctx.currentTime + 0.035);
-    } catch(e){}
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } catch {
+      // ignore transient audio errors
+    }
   }
 
-  playChime(freq = 660, vol = 0.04, duration = 0.4) {
+  playChime(freq = 660, vol = 0.04, duration = 0.35) {
     if (!this.enabled || !this.ctx) return;
     try {
+      const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      osc.frequency.setValueAtTime(freq, now);
 
-      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(gain);
       gain.connect(this.ctx.destination);
-      osc.start();
-      osc.stop(this.ctx.currentTime + duration);
-    } catch(e){}
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch {
+      // ignore transient audio errors
+    }
   }
 }
 
@@ -285,40 +410,48 @@ function setupAudioControls() {
 
   soundBtn.addEventListener('click', () => {
     const isOn = audio.toggle();
-    if (isOn) {
-      soundBtn.classList.add('is-active');
-      soundIcon.className = 'fa-solid fa-volume-high';
-    } else {
-      soundBtn.classList.remove('is-active');
-      soundIcon.className = 'fa-solid fa-volume-xmark';
-    }
+    soundBtn.classList.toggle('is-active', isOn);
+    soundBtn.setAttribute('aria-pressed', String(isOn));
+    soundIcon.className = isOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
   });
 
-  // Attach hover sounds to buttons and nav
-  document.querySelectorAll('a, button, .chrono-node, .tech-monolith-card').forEach(el => {
-    el.addEventListener('mouseenter', () => audio.playClick());
-  });
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointerenter', (e) => {
+      if (e.target instanceof Element && e.target.matches('a, button, .tech-monolith-card')) {
+        audio.playClick();
+      }
+    }, true);
+  }
 }
 
-// --- 3. Scene 02: 3D Perspective Tilt on Tech Monoliths ---
+// --- 3. Scene 02: 3D Perspective Tilt + Cursor Spotlight ---
 function init3DTilt() {
+  if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
   const cards = document.querySelectorAll('.tech-monolith-card[data-tilt]');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
+  cards.forEach((card) => {
+    card.addEventListener('pointerenter', () => {
+      card.classList.add('is-tilting');
+    });
+
+    card.addEventListener('pointermove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const cx = rect.width / 2;
       const cy = rect.height / 2;
 
-      const rotX = ((y - cy) / cy) * -9;
-      const rotY = ((x - cx) / cx) * 9;
+      const rotX = ((y - cy) / cy) * -7.5;
+      const rotY = ((x - cx) / cx) * 7.5;
 
-      card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.025, 1.025, 1.025)`;
+      card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+      card.style.setProperty('--my', `${y.toFixed(1)}px`);
+      card.style.transform = `perspective(850px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
     });
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.transform = '';
     });
   });
 }
@@ -365,182 +498,377 @@ const CHRONO_DATA = {
 
 function initChronoEngine() {
   const rail = document.getElementById('chronoRail');
+  const progressBar = document.getElementById('chronoRailProgress');
   const card = document.getElementById('chronoCard');
   const badgeEl = document.getElementById('chronoBadge');
   const titleEl = document.getElementById('chronoCardTitle');
   const bodyEl = document.getElementById('chronoCardBody');
   const metaEl = document.getElementById('chronoCardMeta');
 
-  if (!rail || !card) return;
+  if (!rail || !card || !badgeEl || !titleEl || !bodyEl || !metaEl) return;
 
-  const nodes = rail.querySelectorAll('.chrono-node');
+  const nodes = Array.from(rail.querySelectorAll('.chrono-node'));
+  let switchTimer = null;
 
-  function setYear(year) {
+  function updateProgress(index) {
+    if (!progressBar || nodes.length <= 1) return;
+    const ratio = index / (nodes.length - 1);
+    progressBar.style.transform = `translateY(-50%) scaleX(${ratio})`;
+  }
+
+  function setYear(year, shouldFocus = false) {
     const data = CHRONO_DATA[year];
     if (!data) return;
 
-    nodes.forEach(n => {
-      if (n.dataset.year === year) {
-        n.classList.add('is-active');
-      } else {
-        n.classList.remove('is-active');
-      }
+    const activeIdx = nodes.findIndex((n) => n.dataset.year === year);
+    nodes.forEach((n, idx) => {
+      const isActive = idx === activeIdx;
+      n.classList.toggle('is-active', isActive);
+      n.setAttribute('aria-selected', String(isActive));
+      n.tabIndex = isActive ? 0 : -1;
+      if (isActive && shouldFocus) n.focus();
     });
 
-    audio.playChime(750, 0.05, 0.35);
+    updateProgress(Math.max(0, activeIdx));
+    audio.playChime(720 + Math.max(0, activeIdx) * 35, 0.04, 0.28);
 
-    // Smooth card transition
-    card.style.opacity = '0.35';
-    card.style.transform = 'translateY(8px)';
+    card.classList.add('is-switching');
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => {
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid fa-clock-rotate-left';
+      icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = data.badge;
+      badgeEl.replaceChildren(icon, document.createTextNode(' '), label);
 
-    setTimeout(() => {
-      badgeEl.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> <span>${data.badge}</span>`;
       titleEl.textContent = data.title;
       bodyEl.textContent = data.body;
-      metaEl.innerHTML = data.chips.map(c => `<span class="chrono-chip">${c}</span>`).join('');
 
-      card.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
+      const chips = data.chips.map((text) => {
+        const chip = document.createElement('span');
+        chip.className = 'chrono-chip';
+        chip.textContent = text;
+        return chip;
+      });
+      metaEl.replaceChildren(...chips);
+
+      card.classList.remove('is-switching');
     }, 150);
   }
 
-  nodes.forEach(n => {
-    n.addEventListener('click', () => {
-      setYear(n.dataset.year);
+  nodes.forEach((node, idx) => {
+    node.tabIndex = node.classList.contains('is-active') ? 0 : -1;
+
+    node.addEventListener('click', () => {
+      setYear(node.dataset.year);
+    });
+
+    node.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % nodes.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + nodes.length) % nodes.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = nodes.length - 1;
+
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        setYear(nodes[nextIdx].dataset.year, true);
+      }
     });
   });
+
+  updateProgress(0);
 }
 
-// --- 5. Modals & Lightbox ---
+// --- 5. Accessible Modal Manager ---
 function initModals() {
-  // Certificate Modal
-  const certModal = document.getElementById('certModal');
-  const viewCertBtn = document.getElementById('viewCertBtn');
-  const closeCertBtn = document.getElementById('closeCertBtn');
-  const certModalBackdrop = document.getElementById('certModalBackdrop');
+  const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+  let activeModal = null;
+  let lastFocused = null;
 
-  function openModal(modal) {
+  function openModal(modal, trigger) {
     if (!modal) return;
+    if (activeModal) closeModal(activeModal, false);
+
+    lastFocused = trigger || document.activeElement;
+    activeModal = modal;
     modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    audio.playChime(520, 0.04, 0.3);
+    audio.playChime(520, 0.04, 0.25);
+
+    const focusTarget = modal.querySelector('.modal-close-btn') || modal.querySelector(FOCUSABLE);
+    if (focusTarget) {
+      requestAnimationFrame(() => focusTarget.focus());
+    }
   }
 
-  function closeModal(modal) {
+  function closeModal(modal, restoreFocus = true) {
     if (!modal) return;
     modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (activeModal === modal) activeModal = null;
+
+    if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+      lastFocused = null;
+    }
   }
 
-  if (viewCertBtn) viewCertBtn.addEventListener('click', () => openModal(certModal));
-  if (closeCertBtn) closeCertBtn.addEventListener('click', () => closeModal(certModal));
-  if (certModalBackdrop) certModalBackdrop.addEventListener('click', () => closeModal(certModal));
+  const bindings = [
+    { triggerId: 'viewCertBtn', modalId: 'certModal' },
+    { triggerId: 'bookshelfModalTrigger', modalId: 'bookshelfModal' },
+    { triggerId: 'openVeroDemo', modalId: 'veroModal' }
+  ];
 
-  // Vero Simulator Modal
-  const veroModal = document.getElementById('veroModal');
-  const openVeroDemo = document.getElementById('openVeroDemo');
-  const closeVeroBtn = document.getElementById('closeVeroBtn');
-  const veroModalBackdrop = document.getElementById('veroModalBackdrop');
-  const runVeroScanBtn = document.getElementById('runVeroScanBtn');
-  const veroInput = document.getElementById('veroInput');
-  const veroVerdict = document.getElementById('veroVerdict');
-  const veroConfidence = document.getElementById('veroConfidence');
+  bindings.forEach(({ triggerId, modalId }) => {
+    const trigger = document.getElementById(triggerId);
+    const modal = document.getElementById(modalId);
+    if (trigger && modal) {
+      trigger.addEventListener('click', () => openModal(modal, trigger));
+    }
+  });
 
-  if (openVeroDemo) openVeroDemo.addEventListener('click', () => openModal(veroModal));
-  if (closeVeroBtn) closeVeroBtn.addEventListener('click', () => closeModal(veroModal));
-  if (veroModalBackdrop) veroModalBackdrop.addEventListener('click', () => closeModal(veroModal));
-
-  if (runVeroScanBtn && veroInput) {
-    runVeroScanBtn.addEventListener('click', () => {
-      audio.playChime(880, 0.05, 0.2);
-      runVeroScanBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing Latent Tokens...';
-
-      setTimeout(() => {
-        runVeroScanBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Run Forensic Scan';
-        const text = veroInput.value.toLowerCase();
-        if (text.includes('urgent leak') || text.includes('synthetic') || text.includes('fake')) {
-          veroVerdict.textContent = 'SYNTHETIC ARTIFACT DETECTED';
-          veroVerdict.style.color = 'var(--ink-hot)';
-          veroConfidence.textContent = '96.2%';
-        } else {
-          veroVerdict.textContent = 'AUTHENTIC & VERIFIED';
-          veroVerdict.style.color = '#22c55e';
-          veroConfidence.textContent = '98.8%';
-        }
-      }, 550);
+  document.querySelectorAll('.cinematic-modal').forEach((modal) => {
+    modal.querySelectorAll('[data-close-modal]').forEach((closer) => {
+      closer.addEventListener('click', () => closeModal(modal));
     });
-  }
+  });
 
-  // Bookshelf trigger modal / click
-  const bookshelfTrigger = document.getElementById('bookshelfModalTrigger');
-  if (bookshelfTrigger) {
-    bookshelfTrigger.addEventListener('click', () => {
-      audio.playChime(640, 0.04, 0.3);
-    });
-  }
+  document.addEventListener('keydown', (e) => {
+    if (!activeModal) return;
 
-  // Close modals on Escape key
-  window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeModal(certModal);
-      closeModal(veroModal);
+      e.preventDefault();
+      closeModal(activeModal);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const items = Array.from(activeModal.querySelectorAll(FOCUSABLE))
+        .filter((el) => el.offsetParent !== null);
+      if (items.length === 0) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
 
-// --- 6. Mobile Drawer & Navigation Smooth Anchor ---
-function initNavigation() {
+// --- 5b. One-Click Email Copy ---
+function initCopyEmail() {
+  const btn = document.getElementById('copyEmailBtn');
+  const label = document.getElementById('copyEmailLabel');
+  if (!btn || !label) return;
+
+  let resetTimer = null;
+
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email || 'himanshu931588@gmail.com';
+    let copied = false;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = email;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      document.body.removeChild(helper);
+    }
+
+    if (copied) {
+      btn.classList.add('is-copied');
+      label.textContent = 'Email Copied';
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = 'fa-solid fa-check';
+      audio.playChime(880, 0.04, 0.2);
+    } else {
+      label.textContent = email;
+    }
+
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      label.textContent = 'Copy Email';
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = 'fa-regular fa-copy';
+    }, 2200);
+  });
+}
+
+// --- 6. Navigation, Mobile Drawer, Scroll Progress & Hero Parallax ---
+function initNavigation(heroController) {
+  const hdr = document.getElementById('hdr');
+  const heroStage = document.getElementById('heroStage');
+  const progressBar = document.getElementById('scrollProgress');
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const desktopLinks = document.querySelectorAll('.hdr__nav a');
+
+  function setDrawerOpen(open) {
+    if (!burgerBtn || !mobileDrawer) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    burgerBtn.setAttribute('aria-expanded', String(open));
+  }
 
   if (burgerBtn && mobileDrawer) {
     burgerBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('is-open');
-      burgerBtn.setAttribute('aria-expanded', isOpen);
+      setDrawerOpen(!mobileDrawer.classList.contains('is-open'));
       audio.playClick();
     });
 
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('is-open');
-        burgerBtn.setAttribute('aria-expanded', false);
-      });
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        mobileDrawer.classList.contains('is-open') &&
+        !mobileDrawer.contains(e.target) &&
+        !burgerBtn.contains(e.target)
+      ) {
+        setDrawerOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+        setDrawerOpen(false);
+        burgerBtn.focus();
+      }
     });
   }
 
-  // Update active navigation link on scroll
-  const sections = document.querySelectorAll('.scene-section, .fin-section, #heroStage');
-  const navLinks = document.querySelectorAll('.hdr__nav a');
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        current = sec.getAttribute('id');
-      }
+  function setActiveLink(id) {
+    desktopLinks.forEach((a) => {
+      a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
     });
-
-    navLinks.forEach(a => {
-      a.classList.remove('is-active');
-      if (a.getAttribute('href') === `#${current}`) {
-        a.classList.add('is-active');
-      }
+    mobileLinks.forEach((a) => {
+      a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
     });
-  }, { passive: true });
+  }
+
+  // Smooth rAF-throttled scroll handler for header, progress bar, and hero recede
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const vh = window.innerHeight || 1;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+      const scrollRatio = Math.max(0, Math.min(1, y / docHeight));
+
+      if (hdr) hdr.classList.toggle('is-scrolled', y > 24);
+      if (progressBar) progressBar.style.transform = `scaleX(${scrollRatio.toFixed(4)})`;
+
+      const heroVisible = y < vh * 1.08;
+      if (heroController) heroController.setHeroVisibility(heroVisible);
+
+      if (heroStage && !prefersReducedMotion) {
+        const heroProgress = Math.max(0, Math.min(1, y / vh));
+        heroStage.style.opacity = String((1 - heroProgress * 0.72).toFixed(3));
+        heroStage.style.transform = `scale(${(1 - heroProgress * 0.045).toFixed(4)})`;
+      }
+
+      if (y < vh * 0.45) {
+        setActiveLink('top');
+      } else if (y + vh >= document.documentElement.scrollHeight - 40) {
+        setActiveLink('fin');
+      }
+
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Zero-thrash IntersectionObserver for scroll-spy nav highlighting
+  const trackedSections = document.querySelectorAll('#universe, #chrono, #projects, #story, #fin');
+  if ('IntersectionObserver' in window && trackedSections.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < (window.innerHeight || 1) * 0.45) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveLink(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    trackedSections.forEach((sec) => spyObserver.observe(sec));
+  }
+}
+
+// --- 7. Staggered Scroll-Reveal Choreography ---
+function initScrollReveal() {
+  const targets = document.querySelectorAll('[data-reveal]');
+  if (targets.length === 0) return;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  // Assign subtle stagger delays for sibling cards inside grids
+  document.querySelectorAll('.universe-grid, .projects-cinematic-grid').forEach((grid) => {
+    grid.querySelectorAll('[data-reveal]').forEach((card, idx) => {
+      card.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 330)}ms`);
+    });
+  });
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  targets.forEach((el) => observer.observe(el));
 }
 
 // --- Initialize App ---
 document.addEventListener('DOMContentLoaded', () => {
   initBootSequence();
-  initHeroCanvas();
+  const heroController = initHeroCanvas();
   setupAudioControls();
   init3DTilt();
   initChronoEngine();
   initModals();
-  initNavigation();
+  initCopyEmail();
+  initNavigation(heroController);
+  initScrollReveal();
+
+  new AIPlayground();
+  new NeuralCanvas('neural-canvas');
 });
