@@ -18,18 +18,35 @@
 
   <title>HIMANSHU — Cloud Architect · AI Specialist · Engineer</title>
   <meta name="description" content="Cinematic portfolio of Himanshu Mishra (@himanshu931588-cmd) — 2nd Year B.Tech CSE Student, Cloud Architect, AI/ML Specialist, and Open Source Collaborator.">
+  <meta name="author" content="Himanshu Mishra">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://himanshumishra.xyz/">
 
-  <!-- Preload Fonts -->
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HIMANSHU — Cloud Architect · AI Specialist · Engineer">
+  <meta property="og:description" content="Portfolio of Himanshu Mishra — Cloud Architect, AI/ML Specialist, and National Science Day 2026 Award Winner.">
+  <meta property="og:url" content="https://himanshumishra.xyz/">
+  <meta property="og:image" content="https://himanshumishra.xyz/assets/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HIMANSHU — Cloud Architect · AI Specialist · Engineer">
+  <meta name="twitter:description" content="Cloud Architect, AI/ML Specialist, and 2nd Year B.Tech CSE Student.">
+  <meta name="twitter:image" content="https://himanshumishra.xyz/assets/profile.jpg">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23000'/%3E%3Crect x='3' y='3' width='58' height='58' rx='6' fill='none' stroke='%23de1b1c' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Impact,Arial Narrow,sans-serif' font-size='28' letter-spacing='1'%3EHM%3C/text%3E%3C/svg%3E">
+
+  <!-- Preload Self-Hosted Display & UI Fonts -->
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bodonimoda-400.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Google Fonts Fallback & Icons -->
+  <!-- External Mono Font & Icons (Display/UI/Serif are self-hosted) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Oswald:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -38,13 +55,16 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSJ7FL75"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+  <!-- Skip to content link for keyboard users -->
+  <a href="#universe" class="skip-link">Skip to content</a>
+
   <!-- Global Film Grain Texture -->
   <div class="cinematic-grain-overlay" aria-hidden="true"></div>
 
   <!-- =======================================================================
        0. Minimalist Cinematic Boot Screen
        ======================================================================= -->
-  <div class="boot-veil" id="bootVeil" aria-label="System Initializing">
+  <div class="boot-veil" id="bootVeil" role="status" aria-live="polite" aria-label="System Initializing">
     <div class="boot-box">
       <div class="boot-monogram">HM</div>
       <div class="boot-track">
@@ -61,90 +81,113 @@
   <h1 class="sr-only">Himanshu Mishra — Cloud Architect, AI/ML Specialist, 2nd Year Engineering Student. Welcome to my world.</h1>
 
   <!-- =======================================================================
-       Scene 01 — The Monumental Hero Stage (Fixed Viewport)
+       Persistent Fixed Header & Mobile Navigation Drawer
+       (Placed outside .hero-stage so it stays accessible above all scenes)
        ======================================================================= -->
-  <div class="hero-stage" id="heroStage">
+  <header class="hdr" id="hdr">
+    <svg class="hdr__rule" id="hdrRule" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none">
+      <polyline id="hdrRulePath" pathLength="100" points="0,59 1000,59" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="hdr__progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <div class="hdr__left">
+      <a class="hdr__mark" href="#top" aria-label="Himanshu, Home">
+        <span class="mark-word">HIMANSHU</span>
+      </a>
+      <span class="hdr__div" aria-hidden="true"></span>
+      <p class="hdr__roles">
+        <span>Cloud Architect</span>
+        <span>AI / ML Specialist</span>
+        <span>Engineer</span>
+      </p>
+    </div>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        <li><a href="#top" class="is-active">Home</a></li>
+        <li><a href="#universe">Universe</a></li>
+        <li><a href="#chrono">Timeline</a></li>
+        <li><a href="#projects">Works</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#fin">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__right">
+      <div class="hdr__meta">
+        <span>Portfolio — MMXXVI</span>
+        <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <button type="button" class="hdr__sound-btn" id="soundToggle" title="Toggle Cinematic Sound FX" aria-label="Toggle cinematic sound effects" aria-pressed="false">
+        <i class="fa-solid fa-volume-xmark" id="soundIcon" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="hdr__burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Mobile Navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#top" class="mobile-nav-link">01 // Home</a>
+    <a href="#universe" class="mobile-nav-link">02 // Technical Universe</a>
+    <a href="#chrono" class="mobile-nav-link">03 // Time Machine</a>
+    <a href="#projects" class="mobile-nav-link">04 // Featured Works</a>
+    <a href="#story" class="mobile-nav-link">05 // Literary Story</a>
+    <a href="#fin" class="mobile-nav-link">06 // Connect</a>
+  </nav>
+
+  <!-- =======================================================================
+       Scene 01 — The Monumental Hero Stage (Fixed Viewport Backdrop)
+       ======================================================================= -->
+  <section class="hero-stage" id="heroStage" aria-label="Introduction">
     <!-- Ambient Particle / Volumetric Canvas -->
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
-    <!-- Header Navigation -->
-    <header class="hdr" id="hdr">
-      <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
-        <polyline id="hdrRulePath" points="0,42 2000,42" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
-      </svg>
-
-      <div class="hdr__left">
-        <a class="hdr__mark" href="#heroStage" aria-label="Himanshu, Home">
-          <span class="mark-word">HIMANSHU</span>
-        </a>
-        <span class="hdr__div" aria-hidden="true"></span>
-        <p class="hdr__roles">
-          <span>Cloud Architect</span>
-          <span>AI / ML Specialist</span>
-          <span>Engineer</span>
-        </p>
-      </div>
-
-      <nav class="hdr__nav" aria-label="Primary">
-        <ul>
-          <li><a href="#heroStage" class="is-active">Home</a></li>
-          <li><a href="#universe">Universe</a></li>
-          <li><a href="#chrono">Timeline</a></li>
-          <li><a href="#projects">Works</a></li>
-          <li><a href="#story">Story</a></li>
-          <li><a href="#fin">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="hdr__right">
-        <div class="hdr__meta">
-          <span>Portfolio — MMXXVI</span>
-          <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-
-        <button class="hdr__sound-btn" id="soundToggle" title="Toggle Cinematic Sound FX" aria-label="Sound Toggle">
-          <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
-        </button>
-
-        <button class="hdr__burger" id="burgerBtn" aria-expanded="false" aria-label="Toggle Mobile Navigation">
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile Drawer -->
-    <nav class="mobile-nav-drawer" id="mobileDrawer">
-      <a href="#heroStage" class="mobile-nav-link">01 // Home</a>
-      <a href="#universe" class="mobile-nav-link">02 // Technical Universe</a>
-      <a href="#chrono" class="mobile-nav-link">03 // Time Machine</a>
-      <a href="#projects" class="mobile-nav-link">04 // Featured Works</a>
-      <a href="#story" class="mobile-nav-link">05 // Literary Story</a>
-      <a href="#fin" class="mobile-nav-link">06 // Connect</a>
-    </nav>
-
     <!-- Colossal Wordmark & Volumetric Ember Core -->
     <div class="hero-centerpiece" aria-hidden="true">
-      <div class="hero-wordmark-wrap">
-        <h2 class="hero-wordmark">HIMANSHU</h2>
-      </div>
       <div class="hero-ember-core"></div>
-    </div>
-
-    <!-- Figure in Blazer (Only photo on the entire portfolio) -->
-    <div class="hero-figure-wrap">
-      <div class="hero-figure-frame">
-        <img src="assets/profile.jpg" alt="Himanshu Mishra in Tailored Blazer" class="hero-figure-img" id="heroFigureImg">
+      <div class="hero-wordmark-wrap">
+        <span class="hero-wordmark">HIMANSHU</span>
       </div>
     </div>
 
-    <!-- Cinematic Furniture Layer -->
-    <div class="furniture" aria-hidden="true">
-      <p class="welcome-banner">
+    <!-- Portrait & Action Dock (Non-overlapping vertical composition) -->
+    <div class="hero-composition">
+      <div class="hero-figure-wrap">
+        <div class="hero-figure-frame">
+          <img
+            src="assets/profile.jpg"
+            alt="Himanshu Mishra in Tailored Blazer"
+            class="hero-figure-img"
+            id="heroFigureImg"
+            width="1024"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      </div>
+
+      <div class="hero-cta-tray">
+        <a href="#projects" class="cinematic-btn cinematic-btn--primary">
+          <i class="fa-solid fa-arrow-down-long" aria-hidden="true"></i> Explore Works
+        </a>
+        <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="cinematic-btn cinematic-btn--outline">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+        </a>
+      </div>
+
+      <p class="welcome-banner" aria-hidden="true">
         <span class="dots">•••</span>
         <span>Welcome to my world</span>
         <span class="dots">•••</span>
       </p>
+    </div>
 
+    <!-- Cinematic Furniture Layer -->
+    <div class="furniture" aria-hidden="true">
       <span class="chip chip--engineer">•Engineer Himanshu•</span>
       <span class="chip chip--specialist">•Cloud &amp; AI Architect•</span>
 
@@ -152,120 +195,106 @@
       <span class="arrows-strip arrows-strip--right">SYS.02 &gt;&gt;&gt;</span>
       <div class="matrix-dots matrix-dots--br"></div>
     </div>
-
-    <!-- Hero Quick Action Tray -->
-    <div class="hero-cta-tray">
-      <a href="#projects" class="cinematic-btn cinematic-btn--primary">
-        <i class="fa-solid fa-arrow-down-long"></i> Explore Works
-      </a>
-      <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--outline">
-        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
-      </a>
-    </div>
-  </div>
+  </section>
 
   <!-- Flow Container -->
-  <main class="flow">
+  <main class="flow" id="top">
     <!-- Spacer reserving the fixed hero's viewport scroll travel -->
     <div class="hero-spacer" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         Scene 02 — The Technical Universe (Interactive 3D Orbit)
+         Scene 02 — The Technical Universe (Interactive 3D Cards + Synaptic Canvas)
          ==================================================================== -->
     <section class="scene-section universe-section" id="universe" aria-labelledby="uniTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 02</p>
-        <h2 class="section-scene-title" id="uniTitle">The Technical Universe</h2>
-        <p class="section-scene-sub">Cloud · Machine Learning · Distributed Systems · Applied Forensics</p>
-      </header>
+      <canvas id="neural-canvas" class="section-neural-canvas" aria-hidden="true"></canvas>
 
-      <div class="universe-grid">
-        <!-- Python -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-brands fa-python tech-card-icon" style="color: #38bdf8;"></i>
-            <span class="tech-card-idx">01 // CORE</span>
-          </div>
-          <h3 class="tech-card-name">Python 3</h3>
-          <p class="tech-card-category">Language &amp; Runtime</p>
-          <p class="tech-card-desc">Advanced algorithmic modeling, asynchronous workers, PyTorch pipeline authoring, and forensic forensic telemetry parsing.</p>
-        </div>
+      <div class="section-inner">
+        <header class="section-cinematic-hdr" data-reveal>
+          <p class="section-scene-num">Scene 02</p>
+          <h2 class="section-scene-title" id="uniTitle">The Technical Universe</h2>
+          <p class="section-scene-sub">Cloud · Machine Learning · Distributed Systems · Applied Forensics</p>
+        </header>
 
-        <!-- Google Cloud Platform -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-brands fa-google tech-card-icon" style="color: #ea4335;"></i>
-            <span class="tech-card-idx">02 // CLOUD</span>
-          </div>
-          <h3 class="tech-card-name">Google Cloud</h3>
-          <p class="tech-card-category">Infrastructure &amp; Scale</p>
-          <p class="tech-card-desc">BigQuery data intelligence, Compute Engine orchestration, serverless cloud workflows, IAM policies, and cloud cost governance.</p>
-        </div>
+        <div class="universe-grid">
+          <article class="tech-monolith-card accent-sky" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-brands fa-python tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">01 // CORE</span>
+            </div>
+            <h3 class="tech-card-name">Python 3</h3>
+            <p class="tech-card-category">Language &amp; Runtime</p>
+            <p class="tech-card-desc">Advanced algorithmic modeling, asynchronous workers, PyTorch pipeline authoring, and forensic telemetry parsing.</p>
+          </article>
 
-        <!-- PyTorch & TensorFlow -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-solid fa-brain tech-card-icon" style="color: #ff6f00;"></i>
-            <span class="tech-card-idx">03 // AI/ML</span>
-          </div>
-          <h3 class="tech-card-name">PyTorch &amp; TF</h3>
-          <p class="tech-card-category">Deep Learning</p>
-          <p class="tech-card-desc">Convolutional networks, attention mechanisms, synthetic artifact detection, and token confidence scoring in the Vero engine.</p>
-        </div>
+          <article class="tech-monolith-card accent-gcp" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-brands fa-google tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">02 // CLOUD</span>
+            </div>
+            <h3 class="tech-card-name">Google Cloud</h3>
+            <p class="tech-card-category">Infrastructure &amp; Scale</p>
+            <p class="tech-card-desc">BigQuery data intelligence, Compute Engine orchestration, serverless cloud workflows, IAM policies, and cloud cost governance.</p>
+          </article>
 
-        <!-- Docker & Kubernetes -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-brands fa-docker tech-card-icon" style="color: #0284c7;"></i>
-            <span class="tech-card-idx">04 // DEVOPS</span>
-          </div>
-          <h3 class="tech-card-name">Docker &amp; K8s</h3>
-          <p class="tech-card-category">Container Orchestration</p>
-          <p class="tech-card-desc">Reproducible container builds, zero-downtime deployment topologies, microservice clustering, and isolated sandboxes.</p>
-        </div>
+          <article class="tech-monolith-card accent-ml" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-solid fa-brain tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">03 // AI/ML</span>
+            </div>
+            <h3 class="tech-card-name">PyTorch &amp; TF</h3>
+            <p class="tech-card-category">Deep Learning</p>
+            <p class="tech-card-desc">Convolutional networks, attention mechanisms, synthetic artifact detection, and token confidence scoring in the Vero engine.</p>
+          </article>
 
-        <!-- Linux & Systems -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-brands fa-linux tech-card-icon" style="color: #facc15;"></i>
-            <span class="tech-card-idx">05 // OS</span>
-          </div>
-          <h3 class="tech-card-name">Linux Systems</h3>
-          <p class="tech-card-category">Kernel &amp; Shell</p>
-          <p class="tech-card-desc">POSIX architecture, automated bash scripting, systemd service management, kernel parameter optimization, and secure daemon hosting.</p>
-        </div>
+          <article class="tech-monolith-card accent-docker" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-brands fa-docker tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">04 // DEVOPS</span>
+            </div>
+            <h3 class="tech-card-name">Docker &amp; K8s</h3>
+            <p class="tech-card-category">Container Orchestration</p>
+            <p class="tech-card-desc">Reproducible container builds, zero-downtime deployment topologies, microservice clustering, and isolated sandboxes.</p>
+          </article>
 
-        <!-- Supabase & PostgreSQL -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-solid fa-database tech-card-icon" style="color: #3ecf8e;"></i>
-            <span class="tech-card-idx">06 // DATA</span>
-          </div>
-          <h3 class="tech-card-name">PostgreSQL</h3>
-          <p class="tech-card-category">Relational &amp; Real-Time</p>
-          <p class="tech-card-desc">Geospatial postGIS indexing, row-level security (RLS), real-time replication streams for satellite telemetry in KrishiAlert.</p>
-        </div>
+          <article class="tech-monolith-card accent-linux" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-brands fa-linux tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">05 // OS</span>
+            </div>
+            <h3 class="tech-card-name">Linux Systems</h3>
+            <p class="tech-card-category">Kernel &amp; Shell</p>
+            <p class="tech-card-desc">POSIX architecture, automated bash scripting, systemd service management, kernel parameter optimization, and secure daemon hosting.</p>
+          </article>
 
-        <!-- OpenCV & Vision -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-solid fa-eye tech-card-icon" style="color: #c084fc;"></i>
-            <span class="tech-card-idx">07 // VISION</span>
-          </div>
-          <h3 class="tech-card-name">OpenCV</h3>
-          <p class="tech-card-category">Computer Vision</p>
-          <p class="tech-card-desc">Facial landmark alignment, spectral frequency decomposition, deepfake artifact spatial mapping, and morphological processing.</p>
-        </div>
+          <article class="tech-monolith-card accent-data" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-solid fa-database tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">06 // DATA</span>
+            </div>
+            <h3 class="tech-card-name">PostgreSQL</h3>
+            <p class="tech-card-category">Relational &amp; Real-Time</p>
+            <p class="tech-card-desc">Geospatial PostGIS indexing, row-level security (RLS), and real-time replication streams for satellite telemetry in KrishiAlert.</p>
+          </article>
 
-        <!-- BaseGuard Security -->
-        <div class="tech-monolith-card" data-tilt>
-          <div class="tech-card-top">
-            <i class="fa-solid fa-shield-halved tech-card-icon" style="color: var(--ink-hot);"></i>
-            <span class="tech-card-idx">08 // SECURITY</span>
-          </div>
-          <h3 class="tech-card-name">BaseGuard</h3>
-          <p class="tech-card-category">Cloud Defense</p>
-          <p class="tech-card-desc">Automated policy-as-code enforcement, least-privilege credential vetting, and infrastructure vulnerability scanning.</p>
+          <article class="tech-monolith-card accent-vision" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-solid fa-eye tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">07 // VISION</span>
+            </div>
+            <h3 class="tech-card-name">OpenCV</h3>
+            <p class="tech-card-category">Computer Vision</p>
+            <p class="tech-card-desc">Facial landmark alignment, spectral frequency decomposition, deepfake artifact spatial mapping, and morphological processing.</p>
+          </article>
+
+          <article class="tech-monolith-card accent-crimson" data-tilt data-reveal>
+            <div class="tech-card-top">
+              <i class="fa-solid fa-shield-halved tech-card-icon" aria-hidden="true"></i>
+              <span class="tech-card-idx">08 // SECURITY</span>
+            </div>
+            <h3 class="tech-card-name">BaseGuard</h3>
+            <p class="tech-card-category">Cloud Defense</p>
+            <p class="tech-card-desc">Automated policy-as-code enforcement, least-privilege credential vetting, and infrastructure vulnerability scanning.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -274,56 +303,60 @@
          Scene 03 — Chrono Time Machine (Interactive Timeline Engine)
          ==================================================================== -->
     <section class="scene-section chrono-section" id="chrono" aria-labelledby="chronoTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 03</p>
-        <h2 class="section-scene-title" id="chronoTitle">A Journey Through Time</h2>
-        <p class="section-scene-sub">Foundations · Research · Recognition · Engineering</p>
-      </header>
+      <div class="section-inner">
+        <header class="section-cinematic-hdr" data-reveal>
+          <p class="section-scene-num">Scene 03</p>
+          <h2 class="section-scene-title" id="chronoTitle">A Journey Through Time</h2>
+          <p class="section-scene-sub">Foundations · Research · Recognition · Engineering</p>
+        </header>
 
-      <div class="chrono-viewport">
-        <div class="chrono-machine">
-          <!-- Timeline Interactive Rail -->
-          <div class="chrono-rail" id="chronoRail">
-            <div class="chrono-node is-active" data-year="2024">
-              <span class="chrono-node-year">2024</span>
+        <div class="chrono-viewport" data-reveal>
+          <div class="chrono-machine">
+            <!-- Timeline Interactive Rail -->
+            <div class="chrono-rail" id="chronoRail" role="tablist" aria-label="Career timeline from 2024 to 2029">
+              <div class="chrono-rail-progress" id="chronoRailProgress" aria-hidden="true"></div>
+              <button type="button" class="chrono-node is-active" role="tab" aria-selected="true" aria-controls="chronoCard" data-year="2024">
+                <span class="chrono-node-year">2024</span>
+              </button>
+              <button type="button" class="chrono-node" role="tab" aria-selected="false" aria-controls="chronoCard" data-year="2025">
+                <span class="chrono-node-year">2025</span>
+              </button>
+              <button type="button" class="chrono-node" role="tab" aria-selected="false" aria-controls="chronoCard" data-year="2026">
+                <span class="chrono-node-year">2026</span>
+              </button>
+              <button type="button" class="chrono-node" role="tab" aria-selected="false" aria-controls="chronoCard" data-year="2027">
+                <span class="chrono-node-year">2027</span>
+              </button>
+              <button type="button" class="chrono-node" role="tab" aria-selected="false" aria-controls="chronoCard" data-year="2028">
+                <span class="chrono-node-year">2028</span>
+              </button>
+              <button type="button" class="chrono-node" role="tab" aria-selected="false" aria-controls="chronoCard" data-year="2029">
+                <span class="chrono-node-year">2029</span>
+              </button>
             </div>
-            <div class="chrono-node" data-year="2025">
-              <span class="chrono-node-year">2025</span>
-            </div>
-            <div class="chrono-node" data-year="2026">
-              <span class="chrono-node-year">2026</span>
-            </div>
-            <div class="chrono-node" data-year="2027">
-              <span class="chrono-node-year">2027</span>
-            </div>
-            <div class="chrono-node" data-year="2028">
-              <span class="chrono-node-year">2028</span>
-            </div>
-            <div class="chrono-node" data-year="2029">
-              <span class="chrono-node-year">2029</span>
-            </div>
+            <p class="chrono-hint">Select a year or use Left / Right arrow keys to explore</p>
           </div>
+
+          <!-- Active Milestone Stage Card (Controlled dynamically via JS) -->
+          <article class="chrono-stage-card" id="chronoCard" role="tabpanel" aria-live="polite">
+            <div class="chrono-card-badge" id="chronoBadge">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+              <span>FOUNDATIONAL ARCHITECTURE // 2024</span>
+            </div>
+            <h3 class="chrono-card-title" id="chronoCardTitle">Algorithmic Foundations &amp; Low-Level Systems</h3>
+            <p class="chrono-card-body" id="chronoCardBody">
+              Commenced intensive deep dive into computational systems, mastery of Python algorithmic paradigms,
+              data structures, Linux system internals, and clean architectural design patterns. Laid the rigorous foundation
+              for scalable cloud and AI systems.
+            </p>
+            <div class="chrono-card-meta" id="chronoCardMeta">
+              <span class="chrono-chip">Python 3</span>
+              <span class="chrono-chip">Data Structures</span>
+              <span class="chrono-chip">Linux Internals</span>
+              <span class="chrono-chip">OOP Design</span>
+            </div>
+          </article>
         </div>
-
-        <!-- Active Milestone Stage Card (Controlled dynamically via JS) -->
-        <article class="chrono-stage-card" id="chronoCard">
-          <div class="chrono-card-badge" id="chronoBadge">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>FOUNDATIONAL ARCHITECTURE // 2024</span>
-          </div>
-          <h3 class="chrono-card-title" id="chronoCardTitle">Algorithmic Foundations &amp; Low-Level Systems</h3>
-          <p class="chrono-card-body" id="chronoCardBody">
-            Commenced intensive deep dive into computational systems, mastery of Python algorithmic paradigms, 
-            data structures, Linux system internals, and clean architectural design patterns. Laid the rigorous foundation 
-            for scalable cloud and AI systems.
-          </p>
-          <div class="chrono-card-meta" id="chronoCardMeta">
-            <span class="chrono-chip">Python 3</span>
-            <span class="chrono-chip">Data Structures</span>
-            <span class="chrono-chip">Linux Internals</span>
-            <span class="chrono-chip">OOP Design</span>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -331,152 +364,156 @@
          Scene 04 — Featured Works / Project Universe
          ==================================================================== -->
     <section class="scene-section projects-section" id="projects" aria-labelledby="projTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 04</p>
-        <h2 class="section-scene-title" id="projTitle">Featured Works</h2>
-        <p class="section-scene-sub">Real-World Impact · Production Code · Architecture</p>
-      </header>
+      <div class="section-inner">
+        <header class="section-cinematic-hdr" data-reveal>
+          <p class="section-scene-num">Scene 04</p>
+          <h2 class="section-scene-title" id="projTitle">Featured Works</h2>
+          <p class="section-scene-sub">Real-World Impact · Production Code · Architecture</p>
+        </header>
 
-      <div class="projects-cinematic-grid">
-        <!-- Project 1: Vero -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">AI FORENSICS // 01</span>
-            <span class="proj-status-dot" title="Live System"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">Vero</h3>
-            <p class="proj-tagline">Real-Time Content Authenticity Analyzer</p>
-            <p class="proj-desc">
-              Engineered deep learning forensics pipeline capable of parsing digital text and video tokens in real time, 
-              detecting synthetic anomalies, deepfake artifacts, and providing calibrated verification metrics.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">PyTorch</span>
-              <span class="proj-tag">OpenCV</span>
-              <span class="proj-tag">Python</span>
-              <span class="proj-tag">NLP</span>
+        <div class="projects-cinematic-grid">
+          <!-- Project 1: Vero (Featured 2-col span on desktop for balanced bento grid) -->
+          <article class="proj-frame proj-frame--featured" data-reveal>
+            <div class="proj-header">
+              <span class="proj-badge">AI FORENSICS // 01 · FLAGSHIP</span>
+              <span class="proj-status-dot" title="Live System" aria-label="Live System"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/vero" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
-              <button class="proj-btn proj-btn--outline" id="openVeroDemo">
-                <i class="fa-solid fa-play"></i> Simulator
-              </button>
+            <div class="proj-body">
+              <h3 class="proj-title">Vero</h3>
+              <p class="proj-tagline">Real-Time Content Authenticity Analyzer</p>
+              <p class="proj-desc">
+                Engineered deep learning forensics pipeline capable of parsing digital text and video tokens in real time,
+                detecting synthetic anomalies, deepfake artifacts, and providing calibrated verification metrics.
+                Launch the interactive in-browser simulator to inspect tokenization, attention weights, and forensic scoring.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">PyTorch</span>
+                <span class="proj-tag">OpenCV</span>
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">NLP</span>
+                <span class="proj-tag">Edge Inference</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/vero" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--primary">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Repository
+                </a>
+                <button type="button" class="proj-btn proj-btn--outline" id="openVeroDemo">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i> Launch Simulator
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project 2: KrishiAlert -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">AGRITECH // 02</span>
-            <span class="proj-status-dot" title="Production Ready"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">KrishiAlert</h3>
-            <p class="proj-tagline">Satellite Geospatial Telemetry &amp; Farm Advisory</p>
-            <p class="proj-desc">
-              Connects real-time satellite thermal imaging to predict regional crop fire emergencies and deliver automated SMS 
-              alerts, helping rural farm communities protect critical agricultural yields.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Satellite APIs</span>
-              <span class="proj-tag">Supabase</span>
-              <span class="proj-tag">PostGIS</span>
-              <span class="proj-tag">Python</span>
+          <!-- Project 2: KrishiAlert -->
+          <article class="proj-frame" data-reveal>
+            <div class="proj-header">
+              <span class="proj-badge">AGRITECH // 02</span>
+              <span class="proj-status-dot" title="Production Ready" aria-label="Production Ready"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/KrishiAlert" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">KrishiAlert</h3>
+              <p class="proj-tagline">Satellite Geospatial Telemetry &amp; Farm Advisory</p>
+              <p class="proj-desc">
+                Connects real-time satellite thermal imaging to predict regional crop fire emergencies and deliver automated SMS
+                alerts, helping rural farm communities protect critical agricultural yields.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Satellite APIs</span>
+                <span class="proj-tag">Supabase</span>
+                <span class="proj-tag">PostGIS</span>
+                <span class="proj-tag">Python</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/KrishiAlert" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--primary">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Repository
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project 3: Digital Rakshak (National Science Day Winner) -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge" style="color: var(--amber);">NATIONAL SCIENCE AWARD // 03</span>
-            <span class="proj-status-dot" style="background: var(--amber); box-shadow: 0 0 8px var(--amber);" title="2nd Position Award"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">Digital Rakshak</h3>
-            <p class="proj-tagline">2nd Position • National Science Day 2026</p>
-            <p class="proj-desc">
-              National award-winning applied science project centered on critical public safety and real-time defense. 
-              Engineered with teammates Vaidehi Gupta, Himanshu Mishra, and Shubham Kumar Singh under expert academic mentorship.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">National Winner</span>
-              <span class="proj-tag">IoT Security</span>
-              <span class="proj-tag">Research</span>
-              <span class="proj-tag">Team Project</span>
+          <!-- Project 3: Digital Rakshak (National Science Day Winner) -->
+          <article class="proj-frame proj-frame--award" data-reveal>
+            <div class="proj-header">
+              <span class="proj-badge">NATIONAL SCIENCE AWARD // 03</span>
+              <span class="proj-status-dot" title="2nd Position Award" aria-label="2nd Position Award"></span>
             </div>
-            <div class="proj-actions">
-              <button class="proj-btn proj-btn--primary" id="viewCertBtn">
-                <i class="fa-solid fa-award"></i> Certificate
-              </button>
-              <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="proj-btn proj-btn--outline">
-                <i class="fa-brands fa-linkedin"></i> Story
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">Digital Rakshak</h3>
+              <p class="proj-tagline">2nd Position • National Science Day 2026</p>
+              <p class="proj-desc">
+                National award-winning applied science project centered on critical public safety and real-time defense.
+                Engineered with teammates Vaidehi Gupta, Himanshu Mishra, and Shubham Kumar Singh under expert academic mentorship.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">National Winner</span>
+                <span class="proj-tag">IoT Security</span>
+                <span class="proj-tag">Research</span>
+                <span class="proj-tag">Team Project</span>
+              </div>
+              <div class="proj-actions">
+                <button type="button" class="proj-btn proj-btn--primary" id="viewCertBtn">
+                  <i class="fa-solid fa-award" aria-hidden="true"></i> Certificate
+                </button>
+                <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--outline">
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i> Story
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project 4: BaseGuard -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">CLOUD SECURITY // 04</span>
-            <span class="proj-status-dot"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">BaseGuard</h3>
-            <p class="proj-tagline">Policy-as-Code &amp; Cloud Infrastructure Defense</p>
-            <p class="proj-desc">
-              Automated defense framework scanning cloud IAM access vectors, enforcing least-privilege isolation, 
-              and locking down containerized pipelines against configuration drift.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Cloud Security</span>
-              <span class="proj-tag">Docker</span>
-              <span class="proj-tag">IAM Audit</span>
-              <span class="proj-tag">Python</span>
+          <!-- Project 4: BaseGuard -->
+          <article class="proj-frame" data-reveal>
+            <div class="proj-header">
+              <span class="proj-badge">CLOUD SECURITY // 04</span>
+              <span class="proj-status-dot" title="Active" aria-label="Active"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/baseguard" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">BaseGuard</h3>
+              <p class="proj-tagline">Policy-as-Code &amp; Cloud Infrastructure Defense</p>
+              <p class="proj-desc">
+                Automated defense framework scanning cloud IAM access vectors, enforcing least-privilege isolation,
+                and locking down containerized pipelines against configuration drift.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Cloud Security</span>
+                <span class="proj-tag">Docker</span>
+                <span class="proj-tag">IAM Audit</span>
+                <span class="proj-tag">Python</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/baseguard" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--primary">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Repository
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project 5: ATM Simulation -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">FINTECH CORE // 05</span>
-            <span class="proj-status-dot"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">ATM Engine</h3>
-            <p class="proj-tagline">Transaction Lifecycle &amp; Security Validation</p>
-            <p class="proj-desc">
-              Resilient banking simulation validating strict transactional atomicity, multi-factor credential handshake, 
-              and robust audit trail persistence under simulated concurrent loads.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Fintech</span>
-              <span class="proj-tag">ACID Transactions</span>
-              <span class="proj-tag">SQLite</span>
-              <span class="proj-tag">Python</span>
+          <!-- Project 5: ATM Simulation -->
+          <article class="proj-frame" data-reveal>
+            <div class="proj-header">
+              <span class="proj-badge">FINTECH CORE // 05</span>
+              <span class="proj-status-dot" title="Active" aria-label="Active"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/ATM_Simulation" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">ATM Engine</h3>
+              <p class="proj-tagline">Transaction Lifecycle &amp; Security Validation</p>
+              <p class="proj-desc">
+                Resilient banking simulation validating strict transactional atomicity, multi-factor credential handshake,
+                and robust audit trail persistence under simulated concurrent loads.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Fintech</span>
+                <span class="proj-tag">ACID Transactions</span>
+                <span class="proj-tag">SQLite</span>
+                <span class="proj-tag">Python</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/ATM_Simulation" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--primary">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Repository
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -485,49 +522,62 @@
          Scene 05 — The Literary Nook (Passions Beyond Code)
          ==================================================================== -->
     <section class="scene-section story-section" id="story" aria-labelledby="storyTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 05</p>
-        <h2 class="section-scene-title" id="storyTitle">The Art of Storytelling</h2>
-        <p class="section-scene-sub">Hindi Literature · Human Depth · Creative Perspective</p>
-      </header>
+      <div class="section-inner">
+        <header class="section-cinematic-hdr" data-reveal>
+          <p class="section-scene-num">Scene 05</p>
+          <h2 class="section-scene-title" id="storyTitle">The Art of Storytelling</h2>
+          <p class="section-scene-sub">Hindi Literature · Human Depth · Creative Perspective</p>
+        </header>
 
-      <div class="story-grid">
-        <div class="story-photo-frame" id="bookshelfModalTrigger" title="Expand Bookshelf">
-          <img src="assets/hindi_novels.jpg" alt="Himanshu Mishra Hindi Novels and Bookshelf" class="story-photo-img">
-          <div class="story-photo-overlay">
-            <span><i class="fa-solid fa-bookmark"></i> Personal Bookshelf Collection</span>
+        <div class="story-grid">
+          <button type="button" class="story-photo-frame" id="bookshelfModalTrigger" aria-label="Expand personal bookshelf collection photo" data-reveal>
+            <img
+              src="assets/hindi_novels.jpg"
+              alt="Himanshu Mishra's Hindi novels and bookshelf collection"
+              class="story-photo-img"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="story-photo-overlay">
+              <span><i class="fa-solid fa-bookmark" aria-hidden="true"></i> Personal Bookshelf Collection</span>
+              <span class="story-expand-pill"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View</span>
+            </span>
+          </button>
+
+          <div class="story-content" data-reveal>
+            <h3>Beyond Algorithms: The Power of Hindi Prose</h3>
+            <p>
+              Great software engineering requires deep human empathy, patience, and perspective. Beyond technical architectures,
+              reading classical and modern Hindi literature provides emotional grounding and fuels creative intuition.
+            </p>
+
+            <ul class="novels-list">
+              <li class="novel-row">
+                <span class="novel-title">मुसाफ़िर कैफ़े (Musafir Cafe)</span>
+                <span class="novel-author">दिव्य प्रकाश दुबे</span>
+              </li>
+              <li class="novel-row">
+                <span class="novel-title">अक्टूबर जंक्शन (October Junction)</span>
+                <span class="novel-author">दिव्य प्रकाश दुबे</span>
+              </li>
+              <li class="novel-row">
+                <span class="novel-title">यार, पापा (Yaar Papa)</span>
+                <span class="novel-author">दिव्य प्रकाश दुबे</span>
+              </li>
+              <li class="novel-row">
+                <span class="novel-title">दीवार में एक खिड़की रहती थी</span>
+                <span class="novel-author">विनोद कुमार शुक्ल</span>
+              </li>
+              <li class="novel-row">
+                <span class="novel-title">Wings of Fire (अग्नि की उड़ान)</span>
+                <span class="novel-author">Dr. A.P.J. Abdul Kalam</span>
+              </li>
+            </ul>
+
+            <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="cinematic-btn cinematic-btn--outline">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Discuss Literature on LinkedIn
+            </a>
           </div>
-        </div>
-
-        <div class="story-content">
-          <h3>Beyond Algorithms: The Power of Hindi Prose</h3>
-          <p>
-            Great software engineering requires deep human empathy, patience, and perspective. Beyond technical architectures, 
-            reading classical and modern Hindi literature provides emotional grounding and fuels creative intuition.
-          </p>
-
-          <div class="novels-list">
-            <div class="novel-row">
-              <span class="novel-title">मुसाफ़िर कैफ़े (Musafir Cafe)</span>
-              <span class="novel-author">दिव्य प्रकाश दुबे</span>
-            </div>
-            <div class="novel-row">
-              <span class="novel-title">अक्टूबर जंक्शन (October Junction)</span>
-              <span class="novel-author">दिव्य प्रकाश दुबे</span>
-            </div>
-            <div class="novel-row">
-              <span class="novel-title">दीवार में एक खिड़की रहती थी</span>
-              <span class="novel-author">विनोद कुमार शुक्ल</span>
-            </div>
-            <div class="novel-row">
-              <span class="novel-title">Wings of Fire (अग्नि की उड़ान)</span>
-              <span class="novel-author">Dr. A.P.J. Abdul Kalam</span>
-            </div>
-          </div>
-
-          <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--outline">
-            <i class="fa-brands fa-linkedin-in"></i> Discuss Literature on LinkedIn
-          </a>
         </div>
       </div>
     </section>
@@ -538,40 +588,46 @@
     <footer class="fin-section" id="fin" aria-labelledby="finTitle">
       <div class="fin-ember-backdrop" aria-hidden="true"></div>
 
-      <header class="section-cinematic-hdr" style="margin-bottom: 2rem;">
-        <p class="section-scene-num">Scene 06</p>
-        <h2 class="section-scene-title" id="finTitle">Closing Monolith</h2>
-        <p class="section-scene-sub">Connect · Build · Collaborate · Repeat</p>
-      </header>
+      <div class="section-inner">
+        <header class="section-cinematic-hdr fin-hdr" data-reveal>
+          <p class="section-scene-num">Scene 06</p>
+          <h2 class="section-scene-title" id="finTitle">Closing Monolith</h2>
+          <p class="section-scene-sub">Connect · Build · Collaborate · Repeat</p>
+        </header>
 
-      <div class="fin-wordmark-wrap">
-        <h3 class="fin-wordmark">HIMANSHU</h3>
-      </div>
-
-      <blockquote class="fin-quote">
-        &ldquo;I Love Tech and Tech Loves Me. Good Code Speaks For Itself.&rdquo;
-      </blockquote>
-
-      <div class="fin-connect-strip">
-        <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="fin-connect-btn fin-connect-btn--primary">
-          <i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn
-        </a>
-        <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener" class="fin-connect-btn fin-connect-btn--secondary">
-          <i class="fa-brands fa-github"></i> GitHub Profile
-        </a>
-        <a href="mailto:himanshu931588@gmail.com" class="fin-connect-btn fin-connect-btn--secondary">
-          <i class="fa-regular fa-envelope"></i> Send Email
-        </a>
-      </div>
-
-      <div class="fin-bar">
-        <span>Portfolio — MMXXVI</span>
-        <div class="fin-socials">
-          <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:himanshu931588@gmail.com">himanshu931588@gmail.com</a>
+        <div class="fin-wordmark-wrap" data-reveal>
+          <h3 class="fin-wordmark">HIMANSHU</h3>
         </div>
-        <small>&copy; 2026 Himanshu Mishra &mdash; All rights reserved</small>
+
+        <blockquote class="fin-quote" data-reveal>
+          &ldquo;I Love Tech and Tech Loves Me. Good Code Speaks For Itself.&rdquo;
+        </blockquote>
+
+        <div class="fin-connect-strip" data-reveal>
+          <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="fin-connect-btn fin-connect-btn--primary">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Connect on LinkedIn
+          </a>
+          <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener noreferrer" class="fin-connect-btn fin-connect-btn--secondary">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Profile
+          </a>
+          <a href="mailto:himanshu931588@gmail.com" class="fin-connect-btn fin-connect-btn--secondary">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> Send Email
+          </a>
+          <button type="button" class="fin-connect-btn fin-connect-btn--ghost" id="copyEmailBtn" data-email="himanshu931588@gmail.com" aria-label="Copy email address to clipboard">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+        </div>
+
+        <div class="fin-bar">
+          <span>Portfolio — MMXXVI</span>
+          <div class="fin-socials">
+            <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:himanshu931588@gmail.com">himanshu931588@gmail.com</a>
+          </div>
+          <small>&copy; 2026 Himanshu Mishra &mdash; All rights reserved</small>
+        </div>
       </div>
     </footer>
   </main>
@@ -579,43 +635,143 @@
   <!-- =======================================================================
        Certificate Modal Lightbox
        ======================================================================= -->
-  <div class="cinematic-modal" id="certModal" role="dialog" aria-modal="true" aria-label="National Science Day Certificate">
-    <div class="modal-backdrop" id="certModalBackdrop"></div>
+  <div class="cinematic-modal" id="certModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="certModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-box">
       <div class="modal-header">
-        <h4 class="modal-title">National Science Day 2026 Certificate</h4>
-        <button class="modal-close-btn" id="closeCertBtn" aria-label="Close Modal">&times;</button>
+        <div>
+          <h3 class="modal-title" id="certModalTitle">National Science Day 2026 Certificate</h3>
+          <p class="modal-subtitle">Ref: NSD/28022026/PP/07 · CGC University, Mohali · 2nd Position</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close certificate modal">&times;</button>
       </div>
       <div class="modal-body">
-        <img src="assets/certificate_nsd2026.jpg" alt="National Science Day Certificate - 2nd Position - Himanshu Mishra" class="modal-cert-img">
+        <img
+          src="assets/certificate_nsd2026.jpg"
+          alt="National Science Day Certificate - 2nd Position - Himanshu Mishra"
+          class="modal-cert-img"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
   </div>
 
   <!-- =======================================================================
-       Vero AI Live Verification Simulator Modal
+       Bookshelf Lightbox Modal
        ======================================================================= -->
-  <div class="cinematic-modal" id="veroModal" role="dialog" aria-modal="true" aria-label="Vero Forensics Simulator">
-    <div class="modal-backdrop" id="veroModalBackdrop"></div>
-    <div class="modal-box" style="max-width: 650px;">
+  <div class="cinematic-modal" id="bookshelfModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bookshelfModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box modal-box--narrow">
       <div class="modal-header">
-        <h4 class="modal-title">Vero Forensics Simulator</h4>
-        <button class="modal-close-btn" id="closeVeroBtn" aria-label="Close Modal">&times;</button>
+        <div>
+          <h3 class="modal-title" id="bookshelfModalTitle">Personal Bookshelf Collection</h3>
+          <p class="modal-subtitle">Contemporary Hindi Prose &amp; Autobiographies</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close bookshelf modal">&times;</button>
       </div>
-      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
-        <label for="veroInput" style="font-family: var(--ui); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);">
-          Enter digital text sample to scan:
-        </label>
-        <textarea id="veroInput" rows="4" style="width: 100%; background: #070709; border: 1px solid rgba(255,255,255,0.18); color: var(--paper-bright); padding: 0.85rem; border-radius: 4px; font-family: var(--mono); font-size: 0.85rem;">Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.</textarea>
-        <button id="runVeroScanBtn" class="cinematic-btn cinematic-btn--primary" style="justify-content: center;">
-          <i class="fa-solid fa-bolt"></i> Run Forensic Scan
-        </button>
-        <div id="veroResultsBox" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; border-radius: 4px; font-family: var(--mono); font-size: 0.85rem;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span>VERDICT: <strong id="veroVerdict" style="color: #22c55e;">AUTHENTIC &amp; VERIFIED</strong></span>
-            <span>CONFIDENCE: <strong id="veroConfidence" style="color: var(--amber);">98.4%</strong></span>
+      <div class="modal-body">
+        <img
+          src="assets/hindi_novels.jpg"
+          alt="Full view of Himanshu Mishra's Hindi novels and Wings of Fire"
+          class="modal-cert-img"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Vero AI Live Verification Simulator Modal (Powered by js/playground.js)
+       ======================================================================= -->
+  <div class="cinematic-modal" id="veroModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="veroModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box modal-box--wide">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="veroModalTitle">Vero Forensics Simulator</h3>
+          <p class="modal-subtitle">Client-side heuristic tokenizer, attention scoring &amp; entity extraction demo</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close Vero simulator modal">&times;</button>
+      </div>
+      <div class="modal-body vero-body">
+        <div class="vero-presets" role="group" aria-label="Sample text presets">
+          <button type="button" class="chip-btn active" data-sample="Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.">
+            Verified Report
+          </button>
+          <button type="button" class="chip-btn" data-sample="Urgent leak: spoofed deepfake video with synthetic artifacts and manipulated voice detected on unauthorized bot channel.">
+            Synthetic Flag
+          </button>
+          <button type="button" class="chip-btn" data-sample="Quarterly engineering review scheduled next Tuesday covering documentation updates and backlog grooming.">
+            Neutral Sample
+          </button>
+        </div>
+
+        <label for="demo-input" class="vero-label">Enter digital text sample to scan:</label>
+        <textarea
+          id="demo-input"
+          class="vero-textarea"
+          rows="3"
+          placeholder="Paste or type a statement to analyze..."
+        >Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.</textarea>
+
+        <div class="vero-action-row">
+          <button type="button" id="run-inference-btn" class="cinematic-btn cinematic-btn--primary vero-run-btn">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> Run Forensic Scan
+          </button>
+          <span class="vero-time-badge" id="inference-time-badge" aria-live="polite">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Ready
+          </span>
+        </div>
+
+        <!-- Verdict Summary -->
+        <div class="vero-result-card" id="sentiment-result-card" aria-live="polite">
+          <div class="vero-result-head">
+            <div class="vero-verdict-group">
+              <span class="vero-verdict-icon" id="sentiment-icon" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <div>
+                <span class="vero-micro-label">Forensic Verdict</span>
+                <strong class="vero-verdict-label" id="sentiment-label">Authentic &amp; Verified Content</strong>
+              </div>
+            </div>
+            <div class="vero-confidence-wrap">
+              <span class="vero-micro-label">Confidence</span>
+              <strong class="vero-confidence" id="sentiment-confidence">98.4%</strong>
+            </div>
           </div>
-          <p style="color: var(--dim); font-size: 0.78rem; margin: 0;">Latent token density matches organic human linguistic patterns with zero synthetic artifact flags.</p>
+
+          <div class="vero-bars">
+            <div class="vero-bar-row">
+              <span>Authentic</span>
+              <div class="vero-bar-track"><div class="vero-bar-fill vero-bar-fill--auth" id="bar-positive"></div></div>
+              <span class="vero-bar-val" id="score-positive">0%</span>
+            </div>
+            <div class="vero-bar-row">
+              <span>Neutral</span>
+              <div class="vero-bar-track"><div class="vero-bar-fill vero-bar-fill--neu" id="bar-neutral"></div></div>
+              <span class="vero-bar-val" id="score-neutral">0%</span>
+            </div>
+            <div class="vero-bar-row">
+              <span>Synthetic</span>
+              <div class="vero-bar-track"><div class="vero-bar-fill vero-bar-fill--synth" id="bar-negative"></div></div>
+              <span class="vero-bar-val" id="score-negative">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Attention Weights -->
+        <div class="vero-panel">
+          <span class="vero-micro-label">Tokenization &amp; Attention Weights</span>
+          <div class="vero-tokens" id="tokens-display"></div>
+        </div>
+
+        <!-- Extracted Entities -->
+        <div class="vero-panel">
+          <span class="vero-micro-label">Extracted Technical Entities</span>
+          <div class="vero-entities" id="entities-tags"></div>
         </div>
       </div>
     </div>
