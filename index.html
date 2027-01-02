@@ -376,54 +376,83 @@
          Scene 03 — Chrono Time Machine (Interactive Timeline Engine)
          ==================================================================== -->
     <section class="scene-section chrono-section" id="chrono" aria-labelledby="chronoTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 03</p>
+      <div class="section-ambient section-ambient--amber" aria-hidden="true"></div>
+
+      <header class="section-cinematic-hdr reveal">
+        <p class="section-scene-num"><span class="scene-line"></span>Scene 03<span class="scene-line"></span></p>
         <h2 class="section-scene-title" id="chronoTitle">A Journey Through Time</h2>
         <p class="section-scene-sub">Foundations · Research · Recognition · Engineering</p>
       </header>
 
-      <div class="chrono-viewport">
+      <div class="chrono-viewport reveal">
         <div class="chrono-machine">
           <!-- Timeline Interactive Rail -->
-          <div class="chrono-rail" id="chronoRail">
-            <div class="chrono-node is-active" data-year="2024">
-              <span class="chrono-node-year">2024</span>
+          <div class="chrono-rail-wrap">
+            <button class="chrono-nav-btn" id="chronoPrev" aria-label="Previous Year">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="chrono-rail" id="chronoRail" role="tablist" aria-label="Timeline Years">
+              <div class="chrono-rail-track" aria-hidden="true">
+                <div class="chrono-rail-fill" id="chronoRailFill"></div>
+              </div>
+              <button class="chrono-node is-active" data-year="2024" data-index="0" role="tab" aria-selected="true">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2024</span>
+              </button>
+              <button class="chrono-node" data-year="2025" data-index="1" role="tab" aria-selected="false">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2025</span>
+              </button>
+              <button class="chrono-node is-milestone" data-year="2026" data-index="2" role="tab" aria-selected="false" title="National Science Award Year">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2026</span>
+                <span class="chrono-milestone-star" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button class="chrono-node" data-year="2027" data-index="3" role="tab" aria-selected="false">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2027</span>
+              </button>
+              <button class="chrono-node" data-year="2028" data-index="4" role="tab" aria-selected="false">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2028</span>
+              </button>
+              <button class="chrono-node" data-year="2029" data-index="5" role="tab" aria-selected="false">
+                <span class="chrono-node-dot"></span>
+                <span class="chrono-node-year">2029</span>
+              </button>
             </div>
-            <div class="chrono-node" data-year="2025">
-              <span class="chrono-node-year">2025</span>
-            </div>
-            <div class="chrono-node" data-year="2026">
-              <span class="chrono-node-year">2026</span>
-            </div>
-            <div class="chrono-node" data-year="2027">
-              <span class="chrono-node-year">2027</span>
-            </div>
-            <div class="chrono-node" data-year="2028">
-              <span class="chrono-node-year">2028</span>
-            </div>
-            <div class="chrono-node" data-year="2029">
-              <span class="chrono-node-year">2029</span>
-            </div>
+
+            <button class="chrono-nav-btn" id="chronoNext" aria-label="Next Year">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
           </div>
+          <p class="chrono-hint">Select a year or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys to travel through the timeline</p>
         </div>
 
-        <!-- Active Milestone Stage Card (Controlled dynamically via JS) -->
-        <article class="chrono-stage-card" id="chronoCard">
-          <div class="chrono-card-badge" id="chronoBadge">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>FOUNDATIONAL ARCHITECTURE // 2024</span>
-          </div>
-          <h3 class="chrono-card-title" id="chronoCardTitle">Algorithmic Foundations &amp; Low-Level Systems</h3>
-          <p class="chrono-card-body" id="chronoCardBody">
-            Commenced intensive deep dive into computational systems, mastery of Python algorithmic paradigms, 
-            data structures, Linux system internals, and clean architectural design patterns. Laid the rigorous foundation 
-            for scalable cloud and AI systems.
-          </p>
-          <div class="chrono-card-meta" id="chronoCardMeta">
-            <span class="chrono-chip">Python 3</span>
-            <span class="chrono-chip">Data Structures</span>
-            <span class="chrono-chip">Linux Internals</span>
-            <span class="chrono-chip">OOP Design</span>
+        <!-- Active Milestone Stage Card -->
+        <article class="chrono-stage-card" id="chronoCard" aria-live="polite">
+          <div class="chrono-watermark" id="chronoWatermark" aria-hidden="true">2024</div>
+          <div class="chrono-card-inner">
+            <div class="chrono-card-head">
+              <div class="chrono-card-badge" id="chronoBadge">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>FOUNDATIONAL ARCHITECTURE // 2024</span>
+              </div>
+              <span class="chrono-step-count" id="chronoStepCount">01 / 06</span>
+            </div>
+            <h3 class="chrono-card-title" id="chronoCardTitle">Algorithmic Foundations &amp; Low-Level Systems</h3>
+            <p class="chrono-card-body" id="chronoCardBody">
+              Commenced intensive deep dive into computational systems, mastery of Python algorithmic paradigms,
+              data structures, Linux system internals, and clean architectural design patterns. Laid the rigorous foundation
+              for scalable cloud and AI systems.
+            </p>
+            <div class="chrono-card-meta" id="chronoCardMeta">
+              <span class="chrono-chip">Python 3</span>
+              <span class="chrono-chip">Data Structures</span>
+              <span class="chrono-chip">Linux Internals</span>
+              <span class="chrono-chip">OOP Design</span>
+            </div>
           </div>
         </article>
       </div>
