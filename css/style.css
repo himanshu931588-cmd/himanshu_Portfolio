@@ -2570,7 +2570,7 @@ body {
 }
 
 /* ==========================================================================
-   Modals & Lightboxes
+   Modals & Vero Forensics Simulator
    ========================================================================== */
 .cinematic-modal {
   position: fixed;
@@ -2581,8 +2581,8 @@ body {
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s var(--ease-out), visibility 0.35s ease;
-  padding: 1.5rem;
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s ease;
+  padding: 1.25rem;
 }
 
 .cinematic-modal.is-open {
@@ -2594,99 +2594,282 @@ body {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 }
 
 .modal-box {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 800px;
-  background: #0b0b0f;
-  border: 1px solid rgba(222, 27, 28, 0.4);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(222, 27, 28, 0.25);
-  border-radius: 6px;
+  max-width: 820px;
+  background: #0b0b10;
+  border: 1px solid rgba(223, 29, 34, 0.42);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.96), 0 0 42px rgba(223, 29, 34, 0.22);
+  border-radius: 8px;
   overflow: hidden;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.cinematic-modal.is-open .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-box--narrow {
+  max-width: 580px;
+}
+
+.modal-box--vero {
+  max-width: 680px;
 }
 
 .modal-header {
-  padding: 1.25rem 1.75rem;
+  padding: 1.15rem 1.65rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.modal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.2rem;
 }
 
 .modal-title {
   font-family: var(--disp);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--paper-bright);
 }
 
 .modal-close-btn {
-  background: transparent;
-  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--dim);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
+  line-height: 1;
   cursor: pointer;
-  transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
 }
 
 .modal-close-btn:hover {
-  color: var(--ink-hot);
+  color: var(--paper-bright);
+  border-color: var(--ink-hot);
+  background: rgba(223, 29, 34, 0.2);
 }
 
 .modal-body {
-  padding: 1.75rem;
-  max-height: 80vh;
+  padding: 1.5rem 1.65rem;
+  max-height: 82vh;
   overflow-y: auto;
 }
 
 .modal-cert-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(82vh - 3.2rem);
   height: auto;
-  border-radius: 4px;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 6px;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Mobile Navigation Drawer */
-.mobile-nav-drawer {
-  position: fixed;
-  top: var(--hdr-h);
-  left: 0;
-  right: 0;
-  background: rgba(8, 8, 12, 0.96);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 1.5rem 1.5rem 2rem;
-  z-index: 45;
+/* Vero Simulator UI */
+.vero-modal-body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transform: translateY(-120%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform var(--transition-normal), opacity var(--transition-normal);
 }
 
-.mobile-nav-drawer.is-open {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+.vero-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.mobile-nav-drawer a {
-  font-family: var(--ui);
-  font-size: 1.1rem;
-  letter-spacing: 0.25em;
+.vero-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--dim);
+}
+
+.vero-preset-chip {
+  padding: 0.3rem 0.72rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--paper);
-  text-decoration: none;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.vero-preset-chip:hover,
+.vero-preset-chip.is-active {
+  border-color: var(--ink-hot);
+  background: rgba(223, 29, 34, 0.18);
+  color: var(--paper-bright);
+}
+
+.vero-textarea {
+  width: 100%;
+  background: #060609;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--paper-bright);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.vero-textarea:focus {
+  border-color: var(--ink-hot);
+  box-shadow: 0 0 0 3px rgba(223, 29, 34, 0.16);
+}
+
+.vero-scan-btn {
+  justify-content: center;
+  width: 100%;
+}
+
+.vero-results-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.15rem 1.2rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.vero-results-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.vero-res-right {
+  text-align: right;
+}
+
+.vero-res-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.25rem;
+}
+
+.vero-verdict {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.vero-verdict--ok { color: var(--emerald); }
+.vero-verdict--warn { color: var(--ink-hot); }
+.vero-verdict--neu { color: var(--amber); }
+
+.vero-confidence {
+  font-family: var(--disp);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--bone);
+}
+
+.vero-meter-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.vero-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), #6ee7b7);
+  border-radius: 99px;
+  transition: width 0.5s var(--ease-out), background 0.3s ease;
+}
+
+.vero-meter-fill.is-warn {
+  background: linear-gradient(90deg, var(--ink), var(--ink-hot));
+}
+
+.vero-meter-fill.is-neu {
+  background: linear-gradient(90deg, #d97706, var(--amber));
+}
+
+.vero-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.vero-token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--paper);
+}
+
+.vero-token-pill.is-hot {
+  border-color: rgba(245, 165, 74, 0.5);
+  background: rgba(245, 165, 74, 0.14);
+  color: var(--paper-bright);
+}
+
+.vero-token-pill.is-flagged {
+  border-color: rgba(255, 59, 63, 0.55);
+  background: rgba(223, 29, 34, 0.18);
+  color: #ffc5c6;
+}
+
+.vero-token-score {
+  color: var(--dim);
+  font-size: 0.6rem;
+}
+
+.vero-summary {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
 }
 
 /* ==========================================================================

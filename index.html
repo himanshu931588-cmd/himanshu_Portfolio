@@ -826,25 +826,48 @@
        ======================================================================= -->
   <div class="cinematic-modal" id="veroModal" role="dialog" aria-modal="true" aria-label="Vero Forensics Simulator">
     <div class="modal-backdrop" id="veroModalBackdrop"></div>
-    <div class="modal-box" style="max-width: 650px;">
+    <div class="modal-box modal-box--vero">
       <div class="modal-header">
-        <h4 class="modal-title">Vero Forensics Simulator</h4>
+        <div>
+          <span class="modal-kicker"><i class="live-dot"></i> Live Edge Simulation &bull; Project Vero</span>
+          <h4 class="modal-title">Vero Forensics Simulator</h4>
+        </div>
         <button class="modal-close-btn" id="closeVeroBtn" aria-label="Close Modal">&times;</button>
       </div>
-      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
-        <label for="veroInput" style="font-family: var(--ui); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);">
-          Enter digital text sample to scan:
-        </label>
-        <textarea id="veroInput" rows="4" style="width: 100%; background: #070709; border: 1px solid rgba(255,255,255,0.18); color: var(--paper-bright); padding: 0.85rem; border-radius: 4px; font-family: var(--mono); font-size: 0.85rem;">Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.</textarea>
-        <button id="runVeroScanBtn" class="cinematic-btn cinematic-btn--primary" style="justify-content: center;">
+      <div class="modal-body vero-modal-body">
+        <div class="vero-presets">
+          <span class="vero-label">Try a sample:</span>
+          <button type="button" class="vero-preset-chip is-active" data-sample="Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.">Authentic Report</button>
+          <button type="button" class="vero-preset-chip" data-sample="URGENT LEAK: spoofed bot audio and fake synthetic deepfake clone detected with manipulated unauthorized artifacts.">Synthetic Alert</button>
+          <button type="button" class="vero-preset-chip" data-sample="The afternoon breeze crossed the courtyard as the notebook lay open beside a cup of chai.">Neutral Prose</button>
+        </div>
+
+        <label for="veroInput" class="vero-label">Digital text sample to scan:</label>
+        <textarea id="veroInput" class="vero-textarea" rows="3">Official KrishiAlert report: satellite telemetry sensors confirmed 42% reduction in regional farm fires following equipment dispatch.</textarea>
+
+        <button id="runVeroScanBtn" class="cinematic-btn cinematic-btn--primary vero-scan-btn">
           <i class="fa-solid fa-bolt"></i> Run Forensic Scan
         </button>
-        <div id="veroResultsBox" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; border-radius: 4px; font-family: var(--mono); font-size: 0.85rem;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span>VERDICT: <strong id="veroVerdict" style="color: #22c55e;">AUTHENTIC &amp; VERIFIED</strong></span>
-            <span>CONFIDENCE: <strong id="veroConfidence" style="color: var(--amber);">98.4%</strong></span>
+
+        <div id="veroResultsBox" class="vero-results-box">
+          <div class="vero-results-top">
+            <div>
+              <span class="vero-res-label">Verdict</span>
+              <strong id="veroVerdict" class="vero-verdict vero-verdict--ok">AUTHENTIC &amp; VERIFIED</strong>
+            </div>
+            <div class="vero-res-right">
+              <span class="vero-res-label">Confidence</span>
+              <strong id="veroConfidence" class="vero-confidence">98.4%</strong>
+            </div>
           </div>
-          <p style="color: var(--dim); font-size: 0.78rem; margin: 0;">Latent token density matches organic human linguistic patterns with zero synthetic artifact flags.</p>
+          <div class="vero-meter-track">
+            <div class="vero-meter-fill" id="veroMeterFill" style="width: 98.4%;"></div>
+          </div>
+          <div class="vero-tokens-wrap">
+            <span class="vero-res-label">Attention Tokens</span>
+            <div class="vero-tokens" id="veroTokens"></div>
+          </div>
+          <p id="veroSummary" class="vero-summary">Latent token density matches organic human linguistic patterns with zero synthetic artifact flags.</p>
         </div>
       </div>
     </div>
