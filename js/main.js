@@ -1,13 +1,14 @@
 /**
  * HIMANSHU MISHRA — CINEMATIC PORTFOLIO ENGINE
  * Architecture:
- * 0. Minimalist Boot & Texture Preloader
- * 1. Hero Atmospheric Embers & Volumetric Light Canvas
+ * 0. Minimalist Boot & SVG Header Reveal
+ * 1. Hero Atmospheric Embers & Cursor Volumetric Canvas (DPR-aware)
  * 2. Web Audio API Cinematic Synthesizer
- * 3. Scene 02: 3D Perspective Tilt on Tech Monoliths
- * 4. Scene 03: Chrono Time Machine Engine (2024–2029)
- * 5. Scene 04 & 05: Modals, Vero Simulator & Lightbox
- * 6. Mobile Drawer & Navigation Smooth Anchor
+ * 3. Scroll Choreography (Header glass, Progress bar, Hero parallax, Reveals)
+ * 4. Cursor Spotlights & 3D Perspective Tilt
+ * 5. Scene 03: Chrono Time Machine Engine (2024–2029) with rail progress + keys
+ * 6. Modals, Bookshelf Lightbox & Live Vero Forensics Simulator
+ * 7. Copy Email Toast & Navigation Spy
  */
 
 // --- 0. Minimalist Boot & Asset Preloader ---
@@ -19,8 +20,8 @@ function initBootSequence() {
   if (!bootVeil || !bootFill) return;
 
   let progress = 0;
-  const targetDuration = 450; // ms
-  const interval = 25;
+  const targetDuration = 420; // ms
+  const interval = 24;
   const step = 100 / (targetDuration / interval);
 
   const timer = setInterval(() => {
@@ -34,26 +35,29 @@ function initBootSequence() {
       setTimeout(() => {
         bootVeil.classList.add('boot-hidden');
         document.body.classList.add('is-ready');
-        // Animate SVG rule in header
         const rule = document.getElementById('hdrRulePath');
         if (rule) rule.style.strokeDashoffset = '0';
-      }, 200);
+      }, 180);
     } else {
-      bootFill.style.width = `${Math.floor(progress)}%`;
-      if (bootPercent) bootPercent.textContent = `${Math.floor(progress)}%`;
+      const pct = Math.floor(progress);
+      bootFill.style.width = `${pct}%`;
+      if (bootPercent) bootPercent.textContent = `${pct}%`;
     }
   }, interval);
 }
 
-// --- 1. Hero Atmospheric Embers & Light Canvas ---
+// --- 1. Hero Atmospheric Embers & Volumetric Light Canvas ---
 function initHeroCanvas() {
   const canvas = document.getElementById('heroCanvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width, height;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let isActive = true;
   let particles = [];
-  const particleCount = 75;
+  const particleCount = window.innerWidth < 768 ? 42 : 78;
 
   const mouse = {
     x: window.innerWidth / 2,
@@ -63,18 +67,28 @@ function initHeroCanvas() {
   };
 
   function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, { passive: true });
 
   window.addEventListener('mousemove', (e) => {
     mouse.tx = e.clientX;
     mouse.ty = e.clientY;
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    isActive = !document.hidden;
+    if (isActive) requestAnimationFrame(render);
   });
 
-  // Particle Class
   class Ember {
     constructor() {
       this.reset(true);
@@ -82,28 +96,30 @@ function initHeroCanvas() {
 
     reset(initial = false) {
       this.x = Math.random() * width;
-      this.y = initial ? Math.random() * height : height + 10;
-      this.size = Math.random() * 2.2 + 0.6;
-      this.speedY = Math.random() * 0.7 + 0.25;
-      this.speedX = (Math.random() - 0.5) * 0.4;
-      this.opacity = Math.random() * 0.7 + 0.2;
-      this.hue = Math.random() > 0.4 ? 0 : 35; // Red or Warm Amber
-      this.life = Math.random() * 200 + 100;
+      this.y = initial ? Math.random() * height : height + 14;
+      this.size = Math.random() * 2.1 + 0.55;
+      this.speedY = Math.random() * 0.68 + 0.22;
+      this.speedX = (Math.random() - 0.5) * 0.36;
+      this.driftPhase = Math.random() * Math.PI * 2;
+      this.opacity = Math.random() * 0.65 + 0.2;
+      this.hue = Math.random() > 0.38 ? 0 : 35; // Crimson or Champagne Amber
+      this.life = Math.random() * 260 + 120;
       this.age = 0;
     }
 
     update() {
       this.age++;
+      this.driftPhase += 0.015;
       this.y -= this.speedY;
-      this.x += this.speedX;
+      this.x += this.speedX + Math.sin(this.driftPhase) * 0.18;
 
-      // React subtly to mouse pointer
       const dx = this.x - mouse.x;
       const dy = this.y - mouse.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 180) {
-        this.x += (dx / dist) * 0.6;
-        this.y += (dy / dist) * 0.6;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 170 && dist > 1) {
+        const push = (1 - dist / 170) * 0.7;
+        this.x += (dx / dist) * push;
+        this.y += (dy / dist) * push;
       }
 
       if (this.y < -20 || this.age > this.life) {
@@ -112,13 +128,20 @@ function initHeroCanvas() {
     }
 
     draw() {
+      const fade = Math.sin(Math.min(1, this.age / 25) * (Math.PI / 2)) *
+                   Math.max(0, 1 - Math.max(0, (this.age - (this.life - 40)) / 40));
+      const a = this.opacity * fade;
+      if (a <= 0.01) return;
+
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.hue === 0 
-        ? `rgba(222, 27, 28, ${this.opacity})` 
-        : `rgba(255, 160, 60, ${this.opacity * 0.9})`;
-      ctx.shadowBlur = this.size * 5;
-      ctx.shadowColor = this.hue === 0 ? 'rgba(255, 42, 43, 0.8)' : 'rgba(255, 160, 60, 0.7)';
+      ctx.fillStyle = this.hue === 0
+        ? `rgba(255, 59, 63, ${a})`
+        : `rgba(245, 165, 74, ${a * 0.9})`;
+      ctx.shadowBlur = this.size * 5.5;
+      ctx.shadowColor = this.hue === 0
+        ? 'rgba(223, 29, 34, 0.85)'
+        : 'rgba(245, 165, 74, 0.75)';
       ctx.fill();
     }
   }
@@ -128,33 +151,37 @@ function initHeroCanvas() {
   }
 
   function render() {
-    // Smooth mouse damping
+    if (!isActive) return;
+
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
 
     ctx.clearRect(0, 0, width, height);
 
-    // Dynamic volumetric gradient centered near subject
-    const grad = ctx.createRadialGradient(
-      width * 0.5, height * 0.48, 20,
-      width * 0.5, height * 0.48, width * 0.45
+    // Subtle volumetric ambient light following cursor
+    const cursorGlow = ctx.createRadialGradient(
+      mouse.x, mouse.y, 10,
+      mouse.x, mouse.y, Math.max(width, height) * 0.34
     );
-    grad.addColorStop(0, 'rgba(222, 27, 28, 0.16)');
-    grad.addColorStop(0.5, 'rgba(10, 10, 14, 0.5)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0.95)');
-    ctx.fillStyle = grad;
+    cursorGlow.addColorStop(0, 'rgba(223, 29, 34, 0.085)');
+    cursorGlow.addColorStop(0.55, 'rgba(245, 165, 74, 0.025)');
+    cursorGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = cursorGlow;
     ctx.fillRect(0, 0, width, height);
 
-    // Render embers
-    for (let p of particles) {
-      p.update();
-      p.draw();
+    // Only paint full embers when hero is visible on screen
+    if (window.scrollY < window.innerHeight * 1.15) {
+      for (const p of particles) {
+        p.update();
+        p.draw();
+      }
+      ctx.shadowBlur = 0;
     }
 
     requestAnimationFrame(render);
   }
 
-  render();
+  requestAnimationFrame(render);
 }
 
 // --- 2. Web Audio API Cinematic Synthesizer ---
@@ -163,6 +190,7 @@ class CinematicSoundEngine {
     this.ctx = null;
     this.enabled = false;
     this.droneGain = null;
+    this.droneOsc = null;
   }
 
   init() {
@@ -175,20 +203,15 @@ class CinematicSoundEngine {
   toggle() {
     this.init();
     if (!this.ctx) return false;
-
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
 
     this.enabled = !this.enabled;
-
     if (this.enabled) {
       this.startAmbientDrone();
-      this.playChime(440, 0.1, 0.2);
+      this.playChime(440, 0.08, 0.22);
     } else {
       this.stopAmbientDrone();
     }
-
     return this.enabled;
   }
 
@@ -200,17 +223,16 @@ class CinematicSoundEngine {
       this.droneGain = this.ctx.createGain();
 
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(55, this.ctx.currentTime); // Low A
-
+      osc.frequency.setValueAtTime(55, this.ctx.currentTime);
       osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(55.5, this.ctx.currentTime); // Slight detune for slow beat
+      osc2.frequency.setValueAtTime(55.4, this.ctx.currentTime);
 
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(140, this.ctx.currentTime);
+      filter.frequency.setValueAtTime(135, this.ctx.currentTime);
 
       this.droneGain.gain.setValueAtTime(0, this.ctx.currentTime);
-      this.droneGain.gain.linearRampToValueAtTime(0.045, this.ctx.currentTime + 3);
+      this.droneGain.gain.linearRampToValueAtTime(0.04, this.ctx.currentTime + 2.5);
 
       osc.connect(filter);
       osc2.connect(filter);
@@ -220,21 +242,24 @@ class CinematicSoundEngine {
       osc.start();
       osc2.start();
       this.droneOsc = [osc, osc2];
-    } catch (e) {
-      console.warn('Audio drone error', e);
+    } catch {
+      // Ignore audio errors on restricted environments
     }
   }
 
   stopAmbientDrone() {
     if (this.droneGain && this.ctx) {
-      this.droneGain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.8);
+      this.droneGain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.65);
+      const oscToStop = this.droneOsc;
+      this.droneOsc = null;
+      this.droneGain = null;
       setTimeout(() => {
-        if (this.droneOsc) {
-          this.droneOsc.forEach(o => { try { o.stop(); } catch(e){} });
-          this.droneOsc = null;
+        if (oscToStop) {
+          oscToStop.forEach((o) => {
+            try { o.stop(); } catch { /* noop */ }
+          });
         }
-        this.droneGain = null;
-      }, 850);
+      }, 700);
     }
   }
 
@@ -244,35 +269,31 @@ class CinematicSoundEngine {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, this.ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.035);
-
-      gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.035);
-
+      osc.frequency.setValueAtTime(1180, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(320, this.ctx.currentTime + 0.032);
+      gain.gain.setValueAtTime(0.022, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.032);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
       osc.start();
-      osc.stop(this.ctx.currentTime + 0.035);
-    } catch(e){}
+      osc.stop(this.ctx.currentTime + 0.032);
+    } catch { /* noop */ }
   }
 
-  playChime(freq = 660, vol = 0.04, duration = 0.4) {
+  playChime(freq = 660, vol = 0.038, duration = 0.36) {
     if (!this.enabled || !this.ctx) return;
     try {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
       gain.gain.setValueAtTime(vol, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
-
       osc.connect(gain);
       gain.connect(this.ctx.destination);
       osc.start();
       osc.stop(this.ctx.currentTime + duration);
-    } catch(e){}
+    } catch { /* noop */ }
   }
 }
 
@@ -285,25 +306,75 @@ function setupAudioControls() {
 
   soundBtn.addEventListener('click', () => {
     const isOn = audio.toggle();
-    if (isOn) {
-      soundBtn.classList.add('is-active');
-      soundIcon.className = 'fa-solid fa-volume-high';
-    } else {
-      soundBtn.classList.remove('is-active');
-      soundIcon.className = 'fa-solid fa-volume-xmark';
-    }
+    soundBtn.classList.toggle('is-active', isOn);
+    soundBtn.setAttribute('aria-pressed', String(isOn));
+    soundIcon.className = isOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
   });
 
-  // Attach hover sounds to buttons and nav
-  document.querySelectorAll('a, button, .chrono-node, .tech-monolith-card').forEach(el => {
+  document.querySelectorAll('a, button, .chrono-node, .tech-monolith-card').forEach((el) => {
     el.addEventListener('mouseenter', () => audio.playClick());
   });
 }
 
-// --- 3. Scene 02: 3D Perspective Tilt on Tech Monoliths ---
-function init3DTilt() {
-  const cards = document.querySelectorAll('.tech-monolith-card[data-tilt]');
-  cards.forEach(card => {
+// --- 3. Scroll Choreography (Progress, Header Glass, Parallax, Reveals) ---
+function initScrollChoreography() {
+  const hdr = document.getElementById('hdr');
+  const progressBar = document.getElementById('scrollProgress');
+  const heroStage = document.getElementById('heroStage');
+  const heroComp = document.getElementById('heroComposition');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function updateScrollEffects() {
+    const y = window.scrollY;
+    const vh = window.innerHeight || 1;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+    if (hdr) hdr.classList.toggle('is-scrolled', y > 36);
+    if (progressBar) {
+      progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
+    }
+
+    if (!prefersReduced && heroStage && heroComp) {
+      const t = Math.min(1, y / vh);
+      heroComp.style.transform = `translate3d(0, ${t * -46}px, 0) scale(${1 - t * 0.045})`;
+      heroStage.style.opacity = `${Math.max(0.15, 1 - t * 0.9)}`;
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  updateScrollEffects();
+
+  // Scroll-Reveal Observer
+  const revealEls = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  // Stagger siblings gently inside grids
+  document.querySelectorAll('.universe-grid .reveal, .projects-cinematic-grid .reveal').forEach((card, i) => {
+    card.style.transitionDelay = `${Math.min((i % 4) * 40, 120)}ms`;
+  });
+
+  revealEls.forEach((el) => observer.observe(el));
+}
+
+// --- 4. Cursor Spotlights & 3D Perspective Tilt ---
+function initSpotlightsAndTilt() {
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (isTouch) return;
+
+  // Tech monolith cards: 3D tilt + spotlight
+  document.querySelectorAll('.tech-monolith-card[data-tilt]').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -311,19 +382,32 @@ function init3DTilt() {
       const cx = rect.width / 2;
       const cy = rect.height / 2;
 
-      const rotX = ((y - cy) / cy) * -9;
-      const rotY = ((x - cx) / cx) * 9;
+      const rotX = ((y - cy) / cy) * -7;
+      const rotY = ((x - cx) / cx) * 7;
 
-      card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.025, 1.025, 1.025)`;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px) scale3d(1.018, 1.018, 1.018)`;
     });
 
     card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      card.style.transform = '';
+    });
+  });
+
+  // Project cards: radial cursor spotlight
+  document.querySelectorAll('.proj-frame[data-spotlight]').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
 }
 
-// --- 4. Scene 03: Chrono Time Machine Engine ---
+// --- 5. Scene 03: Chrono Time Machine Engine ---
+const CHRONO_YEARS = ['2024', '2025', '2026', '2027', '2028', '2029'];
+
 const CHRONO_DATA = {
   '2024': {
     badge: 'FOUNDATIONAL ARCHITECTURE // 2024',
@@ -340,8 +424,9 @@ const CHRONO_DATA = {
   '2026': {
     badge: 'NATIONAL RECOGNITION & APPLIED AI // 2026',
     title: 'National Science Award & Real-World AI Systems',
-    body: 'Secured 2nd Position at National Science Day 2026 (Tech Sci Nova) with project Digital Rakshak alongside team members Vaidehi Gupta and Shubham Kumar Singh. Engineered the Vero real-time digital content authenticity analyzer and satellite-guided KrishiAlert.',
-    chips: ['National Award Winner', 'Vero AI Forensics', 'KrishiAlert Telemetry', 'PyTorch / OpenCV']
+    body: 'Secured 2nd Position at National Science Day 2026 (Tech Sci Nova) with project Digital Rakshak alongside teammates Vaidehi Gupta and Shubham Kumar Singh. Engineered the Vero real-time digital content authenticity analyzer and satellite-guided KrishiAlert.',
+    chips: ['National Award Winner', 'Vero AI Forensics', 'KrishiAlert Telemetry', 'PyTorch / OpenCV'],
+    award: true
   },
   '2027': {
     badge: 'DISTRIBUTED INTELLIGENCE // 2027',
@@ -365,65 +450,113 @@ const CHRONO_DATA = {
 
 function initChronoEngine() {
   const rail = document.getElementById('chronoRail');
+  const railFill = document.getElementById('chronoRailFill');
+  const prevBtn = document.getElementById('chronoPrev');
+  const nextBtn = document.getElementById('chronoNext');
   const card = document.getElementById('chronoCard');
   const badgeEl = document.getElementById('chronoBadge');
   const titleEl = document.getElementById('chronoCardTitle');
   const bodyEl = document.getElementById('chronoCardBody');
   const metaEl = document.getElementById('chronoCardMeta');
+  const watermarkEl = document.getElementById('chronoWatermark');
+  const stepEl = document.getElementById('chronoStepCount');
 
   if (!rail || !card) return;
 
-  const nodes = rail.querySelectorAll('.chrono-node');
+  const nodes = Array.from(rail.querySelectorAll('.chrono-node'));
+  let activeIndex = 0;
 
-  function setYear(year) {
+  function setYearByIndex(idx, playSound = true) {
+    if (idx < 0 || idx >= CHRONO_YEARS.length) return;
+    activeIndex = idx;
+    const year = CHRONO_YEARS[idx];
     const data = CHRONO_DATA[year];
     if (!data) return;
 
-    nodes.forEach(n => {
-      if (n.dataset.year === year) {
-        n.classList.add('is-active');
-      } else {
-        n.classList.remove('is-active');
-      }
+    const pct = (idx / (CHRONO_YEARS.length - 1)) * 100;
+    if (railFill) railFill.style.width = `${pct}%`;
+
+    nodes.forEach((n, i) => {
+      const isActive = i === idx;
+      n.classList.toggle('is-active', isActive);
+      n.classList.toggle('is-passed', i < idx);
+      n.setAttribute('aria-selected', String(isActive));
     });
 
-    audio.playChime(750, 0.05, 0.35);
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === CHRONO_YEARS.length - 1;
 
-    // Smooth card transition
-    card.style.opacity = '0.35';
-    card.style.transform = 'translateY(8px)';
+    if (playSound) audio.playChime(data.award ? 820 : 660 + idx * 35, 0.045, 0.34);
+
+    card.style.opacity = '0.32';
+    card.style.transform = 'translateY(10px)';
 
     setTimeout(() => {
-      badgeEl.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> <span>${data.badge}</span>`;
-      titleEl.textContent = data.title;
-      bodyEl.textContent = data.body;
-      metaEl.innerHTML = data.chips.map(c => `<span class="chrono-chip">${c}</span>`).join('');
+      if (badgeEl) {
+        badgeEl.innerHTML = `<i class="fa-solid ${data.award ? 'fa-trophy' : 'fa-clock-rotate-left'}"></i> <span>${data.badge}</span>`;
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (metaEl) metaEl.innerHTML = data.chips.map((c) => `<span class="chrono-chip">${c}</span>`).join('');
+      if (watermarkEl) watermarkEl.textContent = year;
+      if (stepEl) stepEl.textContent = `0${idx + 1} / 0${CHRONO_YEARS.length}`;
+      card.classList.toggle('is-award-year', Boolean(data.award));
 
       card.style.opacity = '1';
       card.style.transform = 'translateY(0)';
-    }, 150);
+    }, 145);
   }
 
-  nodes.forEach(n => {
-    n.addEventListener('click', () => {
-      setYear(n.dataset.year);
-    });
+  nodes.forEach((n, i) => {
+    n.addEventListener('click', () => setYearByIndex(i));
   });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => setYearByIndex(activeIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => setYearByIndex(activeIndex + 1));
+
+  // Keyboard arrows when chrono section is in view
+  const chronoSec = document.getElementById('chrono');
+  window.addEventListener('keydown', (e) => {
+    if (!chronoSec) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const rect = chronoSec.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35;
+    if (!inView) return;
+
+    if (e.key === 'ArrowRight') setYearByIndex(activeIndex + 1);
+    if (e.key === 'ArrowLeft') setYearByIndex(activeIndex - 1);
+  });
+
+  // Set initial state
+  setYearByIndex(0, false);
 }
 
-// --- 5. Modals & Lightbox ---
-function initModals() {
-  // Certificate Modal
-  const certModal = document.getElementById('certModal');
-  const viewCertBtn = document.getElementById('viewCertBtn');
-  const closeCertBtn = document.getElementById('closeCertBtn');
-  const certModalBackdrop = document.getElementById('certModalBackdrop');
+// --- 6. Modals, Bookshelf Lightbox & Vero Forensics Simulator ---
+const VERO_AUTH_WORDS = new Set([
+  'confirmed', 'official', 'verified', 'authentic', 'valid', 'satellite', 'sensors',
+  'krishialert', 'equipment', 'dispatch', 'audit', 'genuine', 'human', 'session',
+  'reduction', 'secure', 'ground', 'precision', 'balance', 'approved', 'report', 'telemetry'
+]);
 
+const VERO_SYNTH_WORDS = new Set([
+  'fake', 'synthetic', 'leak', 'deepfake', 'generated', 'urgent', 'crashed',
+  'artifacts', 'manipulated', 'hallucination', 'anomaly', 'spoofed', 'altered',
+  'tampered', 'glitch', 'bot', 'unauthorized', 'clone'
+]);
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
+
+function initModals() {
   function openModal(modal) {
     if (!modal) return;
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    audio.playChime(520, 0.04, 0.3);
+    audio.playChime(520, 0.04, 0.28);
   }
 
   function closeModal(modal) {
@@ -432,63 +565,176 @@ function initModals() {
     document.body.style.overflow = '';
   }
 
-  if (viewCertBtn) viewCertBtn.addEventListener('click', () => openModal(certModal));
-  if (closeCertBtn) closeCertBtn.addEventListener('click', () => closeModal(certModal));
-  if (certModalBackdrop) certModalBackdrop.addEventListener('click', () => closeModal(certModal));
+  // Certificate Modal
+  const certModal = document.getElementById('certModal');
+  document.getElementById('viewCertBtn')?.addEventListener('click', () => openModal(certModal));
+  document.getElementById('closeCertBtn')?.addEventListener('click', () => closeModal(certModal));
+  document.getElementById('certModalBackdrop')?.addEventListener('click', () => closeModal(certModal));
 
-  // Vero Simulator Modal
+  // Bookshelf Lightbox Modal
+  const bookshelfModal = document.getElementById('bookshelfModal');
+  document.getElementById('bookshelfModalTrigger')?.addEventListener('click', () => openModal(bookshelfModal));
+  document.getElementById('closeBookshelfBtn')?.addEventListener('click', () => closeModal(bookshelfModal));
+  document.getElementById('bookshelfModalBackdrop')?.addEventListener('click', () => closeModal(bookshelfModal));
+
+  // Vero Forensics Simulator Modal
   const veroModal = document.getElementById('veroModal');
-  const openVeroDemo = document.getElementById('openVeroDemo');
-  const closeVeroBtn = document.getElementById('closeVeroBtn');
-  const veroModalBackdrop = document.getElementById('veroModalBackdrop');
-  const runVeroScanBtn = document.getElementById('runVeroScanBtn');
   const veroInput = document.getElementById('veroInput');
+  const runVeroScanBtn = document.getElementById('runVeroScanBtn');
   const veroVerdict = document.getElementById('veroVerdict');
   const veroConfidence = document.getElementById('veroConfidence');
+  const veroMeterFill = document.getElementById('veroMeterFill');
+  const veroTokens = document.getElementById('veroTokens');
+  const veroSummary = document.getElementById('veroSummary');
+  const presetChips = document.querySelectorAll('.vero-preset-chip');
 
-  if (openVeroDemo) openVeroDemo.addEventListener('click', () => openModal(veroModal));
-  if (closeVeroBtn) closeVeroBtn.addEventListener('click', () => closeModal(veroModal));
-  if (veroModalBackdrop) veroModalBackdrop.addEventListener('click', () => closeModal(veroModal));
+  function runVeroAnalysis(instant = false) {
+    if (!veroInput) return;
+    const raw = veroInput.value.trim();
+    if (!raw) return;
 
-  if (runVeroScanBtn && veroInput) {
-    runVeroScanBtn.addEventListener('click', () => {
-      audio.playChime(880, 0.05, 0.2);
+    const execute = () => {
+      const words = raw.toLowerCase().match(/\b[a-z0-9_-]+\b/g) || [];
+      let authScore = 0;
+      let synthScore = 0;
+
+      words.forEach((w) => {
+        if (VERO_AUTH_WORDS.has(w)) authScore += 1.6;
+        if (VERO_SYNTH_WORDS.has(w)) synthScore += 2.0;
+      });
+
+      const expAuth = Math.exp(0.2 + authScore);
+      const expSynth = Math.exp(0.2 + synthScore);
+      const expNeu = Math.exp(authScore === 0 && synthScore === 0 ? 2.4 : 0.45);
+      const sum = expAuth + expSynth + expNeu;
+
+      const pAuth = (expAuth / sum) * 100;
+      const pSynth = (expSynth / sum) * 100;
+      const pNeu = (expNeu / sum) * 100;
+
+      // Render attention tokens
+      if (veroTokens) {
+        const displayWords = raw.split(/\s+/).slice(0, 14);
+        veroTokens.innerHTML = displayWords.map((word) => {
+          const clean = word.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          const isSynth = VERO_SYNTH_WORDS.has(clean);
+          const isAuth = VERO_AUTH_WORDS.has(clean);
+          const cls = isSynth ? 'is-flagged' : isAuth ? 'is-hot' : '';
+          const weight = (isSynth || isAuth ? 0.78 + (clean.length % 19) * 0.01 : 0.14 + (clean.length % 14) * 0.02).toFixed(2);
+          return `<span class="vero-token-pill ${cls}">${escapeHtml(word)} <span class="vero-token-score">${weight}</span></span>`;
+        }).join('');
+      }
+
+      if (veroMeterFill) veroMeterFill.classList.remove('is-warn', 'is-neu');
+      if (veroVerdict) veroVerdict.classList.remove('vero-verdict--ok', 'vero-verdict--warn', 'vero-verdict--neu');
+
+      if (pSynth > pAuth && pSynth >= pNeu) {
+        const conf = Math.min(99.2, Math.max(62, pSynth)).toFixed(1);
+        veroVerdict.textContent = 'SYNTHETIC ARTIFACT DETECTED';
+        veroVerdict.classList.add('vero-verdict--warn');
+        veroConfidence.textContent = `${conf}%`;
+        veroMeterFill.style.width = `${conf}%`;
+        veroMeterFill.classList.add('is-warn');
+        veroSummary.textContent = 'Elevated burst anomalies and synthetic trigger tokens detected across the semantic attention layer.';
+      } else if (pAuth >= pSynth && pAuth >= pNeu) {
+        const conf = Math.min(99.4, Math.max(68, pAuth)).toFixed(1);
+        veroVerdict.textContent = 'AUTHENTIC & VERIFIED';
+        veroVerdict.classList.add('vero-verdict--ok');
+        veroConfidence.textContent = `${conf}%`;
+        veroMeterFill.style.width = `${conf}%`;
+        veroSummary.textContent = 'Latent token density matches grounded telemetry and organic human linguistic patterns.';
+      } else {
+        const conf = Math.min(94.0, Math.max(55, pNeu)).toFixed(1);
+        veroVerdict.textContent = 'NEUTRAL / UNVERIFIED CONTEXT';
+        veroVerdict.classList.add('vero-verdict--neu');
+        veroConfidence.textContent = `${conf}%`;
+        veroMeterFill.style.width = `${conf}%`;
+        veroMeterFill.classList.add('is-neu');
+        veroSummary.textContent = 'No strong synthetic or verified-source markers identified. Additional context recommended.';
+      }
+    };
+
+    if (instant) {
+      execute();
+      return;
+    }
+
+    audio.playChime(860, 0.045, 0.2);
+    if (runVeroScanBtn) {
       runVeroScanBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing Latent Tokens...';
+      runVeroScanBtn.disabled = true;
+    }
 
-      setTimeout(() => {
+    setTimeout(() => {
+      execute();
+      if (runVeroScanBtn) {
         runVeroScanBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Run Forensic Scan';
-        const text = veroInput.value.toLowerCase();
-        if (text.includes('urgent leak') || text.includes('synthetic') || text.includes('fake')) {
-          veroVerdict.textContent = 'SYNTHETIC ARTIFACT DETECTED';
-          veroVerdict.style.color = 'var(--ink-hot)';
-          veroConfidence.textContent = '96.2%';
-        } else {
-          veroVerdict.textContent = 'AUTHENTIC & VERIFIED';
-          veroVerdict.style.color = '#22c55e';
-          veroConfidence.textContent = '98.8%';
-        }
-      }, 550);
-    });
+        runVeroScanBtn.disabled = false;
+      }
+    }, 480);
   }
 
-  // Bookshelf trigger modal / click
-  const bookshelfTrigger = document.getElementById('bookshelfModalTrigger');
-  if (bookshelfTrigger) {
-    bookshelfTrigger.addEventListener('click', () => {
-      audio.playChime(640, 0.04, 0.3);
-    });
-  }
+  document.getElementById('openVeroDemo')?.addEventListener('click', () => {
+    openModal(veroModal);
+    runVeroAnalysis(true);
+  });
+  document.getElementById('closeVeroBtn')?.addEventListener('click', () => closeModal(veroModal));
+  document.getElementById('veroModalBackdrop')?.addEventListener('click', () => closeModal(veroModal));
+  runVeroScanBtn?.addEventListener('click', () => runVeroAnalysis(false));
 
-  // Close modals on Escape key
+  presetChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      presetChips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      if (veroInput) veroInput.value = chip.dataset.sample || '';
+      runVeroAnalysis(false);
+    });
+  });
+
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal(certModal);
+      closeModal(bookshelfModal);
       closeModal(veroModal);
     }
   });
 }
 
-// --- 6. Mobile Drawer & Navigation Smooth Anchor ---
+// --- 7. Copy Email Toast & Navigation Spy ---
+function showToast(message) {
+  const toast = document.getElementById('toastBanner');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 2600);
+}
+
+function initCopyEmail() {
+  const btn = document.getElementById('copyEmailBtn');
+  if (!btn) return;
+  const email = 'himanshu931588@gmail.com';
+
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    audio.playChime(780, 0.04, 0.25);
+    showToast(`Copied to clipboard: ${email}`);
+  });
+}
+
 function initNavigation() {
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -497,41 +743,41 @@ function initNavigation() {
   if (burgerBtn && mobileDrawer) {
     burgerBtn.addEventListener('click', () => {
       const isOpen = mobileDrawer.classList.toggle('is-open');
-      burgerBtn.setAttribute('aria-expanded', isOpen);
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
       audio.playClick();
     });
 
-    mobileLinks.forEach(link => {
+    mobileLinks.forEach((link) => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('is-open');
-        burgerBtn.setAttribute('aria-expanded', false);
+        burgerBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // Update active navigation link on scroll
-  const sections = document.querySelectorAll('.scene-section, .fin-section, #heroStage');
+  const spyTargets = ['universe', 'chrono', 'projects', 'story', 'fin']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
   const navLinks = document.querySelectorAll('.hdr__nav a');
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollPos = window.scrollY + 120;
+  function updateActiveLink() {
+    let current = 'heroStage';
+    const triggerY = window.innerHeight * 0.38;
 
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        current = sec.getAttribute('id');
+    spyTargets.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        current = sec.id;
       }
     });
 
-    navLinks.forEach(a => {
-      a.classList.remove('is-active');
-      if (a.getAttribute('href') === `#${current}`) {
-        a.classList.add('is-active');
-      }
+    navLinks.forEach((a) => {
+      a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`);
     });
-  }, { passive: true });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
 }
 
 // --- Initialize App ---
@@ -539,8 +785,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initBootSequence();
   initHeroCanvas();
   setupAudioControls();
-  init3DTilt();
+  initScrollChoreography();
+  initSpotlightsAndTilt();
   initChronoEngine();
   initModals();
+  initCopyEmail();
   initNavigation();
 });
