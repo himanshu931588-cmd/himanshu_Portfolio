@@ -1,8 +1,8 @@
 /* ==========================================================================
    HIMANSHU MISHRA — CINEMATIC PORTFOLIO
-   High-Fidelity Cinematic Architecture:
-   Deep Carbon & Obsidian Noir · High-Voltage Crimson Embers · Anton & Oswald
-   Measured Geometric Furniture · 3D Parallax · WebGL/Canvas Integration
+   Refined Obsidian Editorial Architecture:
+   Deep Obsidian Noir · Cinema Crimson · Champagne Amber · Anton / Bodoni / Oswald
+   Zero-Collision Hero · Bento Works · Cursor Spotlights · Procedural Telemetry
    ========================================================================== */
 
 /* --- Typography Face Declarations --- */
@@ -72,31 +72,36 @@
 
 /* --- Design Tokens --- */
 :root {
-  --ink: #de1b1c;
-  --ink-hot: #ff2a2b;
-  --ink-glow: rgba(222, 27, 28, 0.45);
-  --paper: #ededed;
-  --paper-bright: #ffffff;
-  --black: #000000;
-  --surface: #070709;
-  --surface-raised: #0f0f13;
-  --dim: #8a8a8a;
-  --dimmer: #4e4e4e;
-  --amber: #ffa03c;
-  --amber-hot: #ff5511;
+  --ink: #df1d22;
+  --ink-hot: #ff3b3f;
+  --ink-glow: rgba(223, 29, 34, 0.42);
+  --paper: #eae6df;
+  --paper-bright: #faf8f5;
+  --bone: #f4ece0;
+  --black: #040406;
+  --surface: #09090d;
+  --surface-raised: #111118;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --dim: #9a9894;
+  --dimmer: #595755;
+  --amber: #f5a54a;
+  --amber-hot: #ff6b22;
+  --emerald: #34d399;
 
   --ui: 'Oswald', 'Arial Narrow', system-ui, -apple-system, sans-serif;
   --disp: 'Anton', 'Arial Narrow', Impact, sans-serif;
   --serif: 'Bodoni Moda', 'Times New Roman', Georgia, serif;
   --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --deva: 'Noto Sans Devanagari', 'Oswald', system-ui, sans-serif;
 
-  --hdr-h: clamp(60px, 7.8vh, 84px);
-  --edge: clamp(16px, 2.2vw, 36px);
+  --hdr-h: clamp(62px, 7.6vh, 80px);
+  --edge: clamp(18px, 3vw, 48px);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --transition-fast: 0.18s var(--ease-out);
-  --transition-normal: 0.35s var(--ease-out);
+  --transition-normal: 0.38s var(--ease-out);
 }
 
 /* --- Reset & Core Layout --- */
@@ -110,10 +115,30 @@ html {
   font-size: 16px;
   background: var(--black);
   color: var(--paper);
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  scrollbar-color: rgba(223, 29, 34, 0.55) #070709;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(223, 29, 34, 0.6), rgba(245, 165, 74, 0.4));
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-hot);
 }
 
 body {
@@ -125,6 +150,11 @@ body {
   overflow-x: clip;
   position: relative;
   line-height: 1.5;
+}
+
+::selection {
+  background: rgba(223, 29, 34, 0.85);
+  color: #ffffff;
 }
 
 .sr-only {
@@ -139,31 +169,74 @@ body {
   border: 0;
 }
 
-/* Global Film Grain Layer */
+/* Global Film Grain & Subtle Vignette */
 .cinematic-grain-overlay {
   position: fixed;
   inset: 0;
   background: url('../assets/tex/grain.png') repeat;
-  background-size: 300px;
-  opacity: 0.045;
+  background-size: 280px;
+  opacity: 0.04;
   mix-blend-mode: overlay;
   pointer-events: none;
   z-index: 999;
 }
 
+.cinematic-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.34) 100%);
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* Live Status Dot Utility */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-hot);
+  box-shadow: 0 0 8px var(--ink-hot);
+  animation: pipPulse 2.2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+.live-dot--gold {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.live-dot--green {
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+
+/* Scroll Reveal Choreography */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.58s var(--ease-out), transform 0.58s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ==========================================================================
-   Minimalist Boot Screen
+   0. Minimalist Boot Screen
    ========================================================================== */
 .boot-veil {
   position: fixed;
   inset: 0;
-  background: #000000;
+  background: radial-gradient(circle at center, #0e0708 0%, #030305 68%);
   z-index: 10000;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.8s var(--ease-out), visibility 0.8s ease;
+  transition: opacity 0.75s var(--ease-out), visibility 0.75s ease;
 }
 
 .boot-veil.boot-hidden {
@@ -176,24 +249,30 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  width: min(280px, 80vw);
+  gap: 1.35rem;
+  width: min(290px, 82vw);
 }
 
 .boot-monogram {
   font-family: var(--disp);
-  font-size: 2.2rem;
-  letter-spacing: 0.12em;
+  font-size: 2.8rem;
+  letter-spacing: 0.14em;
   color: var(--paper-bright);
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+}
+
+.boot-monogram-accent {
+  color: var(--ink-hot);
+  text-shadow: 0 0 28px var(--ink-glow);
 }
 
 .boot-track {
   width: 100%;
   height: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.09);
   overflow: hidden;
   position: relative;
+  border-radius: 99px;
 }
 
 .boot-fill {
@@ -202,18 +281,18 @@ body {
   left: 0;
   bottom: 0;
   width: 0%;
-  background: var(--ink);
-  box-shadow: 0 0 10px var(--ink-hot);
-  transition: width 0.25s ease-out;
+  background: linear-gradient(90deg, var(--ink), var(--amber));
+  box-shadow: 0 0 14px var(--ink-hot);
+  transition: width 0.22s ease-out;
 }
 
 .boot-meta {
   width: 100%;
   display: flex;
   justify-content: space-between;
-  font-family: var(--ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--dim);
 }
