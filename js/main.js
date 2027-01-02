@@ -552,17 +552,26 @@ function escapeHtml(str) {
 }
 
 function initModals() {
+  let lastTrigger = null;
+
   function openModal(modal) {
     if (!modal) return;
+    lastTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.modal-close-btn');
+    if (closeBtn) closeBtn.focus();
     audio.playChime(520, 0.04, 0.28);
   }
 
   function closeModal(modal) {
-    if (!modal) return;
+    if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
   }
 
   // Certificate Modal
