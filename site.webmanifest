@@ -1,0 +1,16 @@
+{
+  "name": "HIMANSHU — Cloud Architect · AI Specialist · Engineer",
+  "short_name": "HIMANSHU",
+  "description": "Cinematic portfolio of Himanshu Mishra — Cloud Architect, AI/ML Specialist, and B.Tech CSE Student.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040406",
+  "theme_color": "#040406",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

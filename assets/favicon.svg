@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HM">
+  <rect width="64" height="64" rx="12" fill="#060609"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#df1d22" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="1" fill="#faf8f5">H<tspan fill="#ff3b3f">M</tspan></text>
+</svg>
