@@ -775,6 +775,15 @@ function initNavigation() {
   const spyTargets = ['universe', 'chrono', 'projects', 'story', 'fin']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
+  const sceneIndexMap = {
+    heroStage: '01/06',
+    universe: '02/06',
+    chrono: '03/06',
+    projects: '04/06',
+    story: '05/06',
+    fin: '06/06'
+  };
+  const sceneCounter = document.getElementById('sceneCounter');
   const navLinks = document.querySelectorAll('.hdr__nav a');
 
   function updateActiveLink() {
@@ -787,6 +796,10 @@ function initNavigation() {
         current = sec.id;
       }
     });
+
+    if (sceneCounter && sceneIndexMap[current]) {
+      sceneCounter.textContent = sceneIndexMap[current];
+    }
 
     navLinks.forEach((a) => {
       a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`);
