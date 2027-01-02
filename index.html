@@ -126,100 +126,78 @@
     <!-- Ambient Particle / Volumetric Canvas -->
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
-    <!-- Header Navigation -->
-    <header class="hdr" id="hdr">
-      <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
-        <polyline id="hdrRulePath" points="0,42 2000,42" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
-      </svg>
+    <!-- Subtle Editorial Grid Lines -->
+    <div class="hero-grid-lines" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
 
-      <div class="hdr__left">
-        <a class="hdr__mark" href="#heroStage" aria-label="Himanshu, Home">
-          <span class="mark-word">HIMANSHU</span>
-        </a>
-        <span class="hdr__div" aria-hidden="true"></span>
-        <p class="hdr__roles">
-          <span>Cloud Architect</span>
-          <span>AI / ML Specialist</span>
-          <span>Engineer</span>
-        </p>
-      </div>
+    <!-- Atmospheric Volumetric Ember Core -->
+    <div class="hero-ember-core" aria-hidden="true"></div>
 
-      <nav class="hdr__nav" aria-label="Primary">
-        <ul>
-          <li><a href="#heroStage" class="is-active">Home</a></li>
-          <li><a href="#universe">Universe</a></li>
-          <li><a href="#chrono">Timeline</a></li>
-          <li><a href="#projects">Works</a></li>
-          <li><a href="#story">Story</a></li>
-          <li><a href="#fin">Contact</a></li>
-        </ul>
-      </nav>
+    <!-- Hero Composition Layer (Stacked with zero collisions) -->
+    <div class="hero-composition" id="heroComposition">
+      <!-- Side Technical Chips -->
+      <span class="chip chip--engineer" aria-hidden="true">
+        <i class="chip-dot"></i> Engineer Himanshu
+      </span>
+      <span class="chip chip--specialist" aria-hidden="true">
+        Cloud &amp; AI Architect <i class="chip-dot"></i>
+      </span>
 
-      <div class="hdr__right">
-        <div class="hdr__meta">
-          <span>Portfolio — MMXXVI</span>
-          <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-
-        <button class="hdr__sound-btn" id="soundToggle" title="Toggle Cinematic Sound FX" aria-label="Sound Toggle">
-          <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
-        </button>
-
-        <button class="hdr__burger" id="burgerBtn" aria-expanded="false" aria-label="Toggle Mobile Navigation">
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile Drawer -->
-    <nav class="mobile-nav-drawer" id="mobileDrawer">
-      <a href="#heroStage" class="mobile-nav-link">01 // Home</a>
-      <a href="#universe" class="mobile-nav-link">02 // Technical Universe</a>
-      <a href="#chrono" class="mobile-nav-link">03 // Time Machine</a>
-      <a href="#projects" class="mobile-nav-link">04 // Featured Works</a>
-      <a href="#story" class="mobile-nav-link">05 // Literary Story</a>
-      <a href="#fin" class="mobile-nav-link">06 // Connect</a>
-    </nav>
-
-    <!-- Colossal Wordmark & Volumetric Ember Core -->
-    <div class="hero-centerpiece" aria-hidden="true">
-      <div class="hero-wordmark-wrap">
+      <!-- Colossal Wordmark Behind Portrait -->
+      <div class="hero-wordmark-wrap" aria-hidden="true">
         <h2 class="hero-wordmark">HIMANSHU</h2>
+        <span class="hero-wordmark-echo">HIMANSHU</span>
       </div>
-      <div class="hero-ember-core"></div>
+
+      <!-- Portrait Frame (Editorial graded) -->
+      <div class="hero-figure-wrap">
+        <div class="hero-figure-frame">
+          <span class="reticle reticle--tl" aria-hidden="true"></span>
+          <span class="reticle reticle--tr" aria-hidden="true"></span>
+          <span class="reticle reticle--bl" aria-hidden="true"></span>
+          <span class="reticle reticle--br" aria-hidden="true"></span>
+          <img src="assets/profile.jpg" alt="Himanshu Mishra in Tailored Blazer" class="hero-figure-img" id="heroFigureImg">
+          <div class="hero-figure-grade" aria-hidden="true"></div>
+          <div class="hero-figure-badge">
+            <span class="live-dot"></span>
+            <span>B.Tech CSE &rsquo;29</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Subtitle & Action Tray (Cleanly below portrait) -->
+      <div class="hero-lower">
+        <p class="hero-role-lead">
+          Building resilient cloud architectures, real-time AI forensics, and award-winning systems.
+        </p>
+
+        <div class="hero-cta-tray">
+          <a href="#projects" class="cinematic-btn cinematic-btn--primary">
+            <span>Explore Works</span>
+            <i class="fa-solid fa-arrow-down-long"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--outline">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--ghost" aria-label="GitHub Profile">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Figure in Blazer (Only photo on the entire portfolio) -->
-    <div class="hero-figure-wrap">
-      <div class="hero-figure-frame">
-        <img src="assets/profile.jpg" alt="Himanshu Mishra in Tailored Blazer" class="hero-figure-img" id="heroFigureImg">
-      </div>
-    </div>
-
-    <!-- Cinematic Furniture Layer -->
+    <!-- Bottom Cinematic Furniture Bar -->
     <div class="furniture" aria-hidden="true">
+      <span class="arrows-strip arrows-strip--left">&lt;&lt;&lt; SYS.01</span>
       <p class="welcome-banner">
         <span class="dots">•••</span>
         <span>Welcome to my world</span>
         <span class="dots">•••</span>
       </p>
-
-      <span class="chip chip--engineer">•Engineer Himanshu•</span>
-      <span class="chip chip--specialist">•Cloud &amp; AI Architect•</span>
-
-      <span class="arrows-strip arrows-strip--left">&lt;&lt;&lt; SYS.01</span>
-      <span class="arrows-strip arrows-strip--right">SYS.02 &gt;&gt;&gt;</span>
+      <span class="arrows-strip arrows-strip--right">SCROLL <i class="fa-solid fa-chevron-down scroll-chevron"></i></span>
       <div class="matrix-dots matrix-dots--br"></div>
-    </div>
-
-    <!-- Hero Quick Action Tray -->
-    <div class="hero-cta-tray">
-      <a href="#projects" class="cinematic-btn cinematic-btn--primary">
-        <i class="fa-solid fa-arrow-down-long"></i> Explore Works
-      </a>
-      <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--outline">
-        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
-      </a>
     </div>
   </div>
 
