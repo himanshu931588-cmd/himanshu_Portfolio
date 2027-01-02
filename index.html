@@ -459,156 +459,206 @@
     </section>
 
     <!-- ====================================================================
-         Scene 04 — Featured Works / Project Universe
+         Scene 04 — Featured Works / Project Bento Universe
          ==================================================================== -->
     <section class="scene-section projects-section" id="projects" aria-labelledby="projTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 04</p>
+      <div class="section-ambient section-ambient--crimson-low" aria-hidden="true"></div>
+
+      <header class="section-cinematic-hdr reveal">
+        <p class="section-scene-num"><span class="scene-line"></span>Scene 04<span class="scene-line"></span></p>
         <h2 class="section-scene-title" id="projTitle">Featured Works</h2>
         <p class="section-scene-sub">Real-World Impact · Production Code · Architecture</p>
       </header>
 
       <div class="projects-cinematic-grid">
-        <!-- Project 1: Vero -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">AI FORENSICS // 01</span>
-            <span class="proj-status-dot" title="Live System"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">Vero</h3>
-            <p class="proj-tagline">Real-Time Content Authenticity Analyzer</p>
-            <p class="proj-desc">
-              Engineered deep learning forensics pipeline capable of parsing digital text and video tokens in real time, 
-              detecting synthetic anomalies, deepfake artifacts, and providing calibrated verification metrics.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">PyTorch</span>
-              <span class="proj-tag">OpenCV</span>
-              <span class="proj-tag">Python</span>
-              <span class="proj-tag">NLP</span>
+        <!-- Project 1: Vero (Featured 2-Column Hero Card) -->
+        <article class="proj-frame proj-frame--featured reveal" data-spotlight>
+          <div class="proj-spotlight" aria-hidden="true"></div>
+          <div class="proj-visual proj-visual--vero" aria-hidden="true">
+            <div class="vero-viz-grid"></div>
+            <div class="vero-viz-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/vero" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
-              <button class="proj-btn proj-btn--outline" id="openVeroDemo">
-                <i class="fa-solid fa-play"></i> Simulator
-              </button>
+            <div class="vero-viz-hud">
+              <span><i class="live-dot"></i> ENGINE ACTIVE</span>
+              <span>LATENCY ~12ms</span>
             </div>
           </div>
-        </div>
+          <div class="proj-content">
+            <div class="proj-header">
+              <span class="proj-badge">FLAGSHIP · AI FORENSICS // 01</span>
+              <span class="proj-status-pill"><i class="live-dot"></i> Interactive Demo</span>
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">Vero</h3>
+              <p class="proj-tagline">Real-Time Content Authenticity Analyzer</p>
+              <p class="proj-desc">
+                Engineered deep learning forensics pipeline capable of parsing digital text and video tokens in real time,
+                detecting synthetic anomalies, deepfake artifacts, and providing calibrated verification metrics.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">PyTorch</span>
+                <span class="proj-tag">OpenCV</span>
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">NLP</span>
+              </div>
+              <div class="proj-actions">
+                <button class="proj-btn proj-btn--primary" id="openVeroDemo">
+                  <i class="fa-solid fa-play"></i> Launch Simulator
+                </button>
+                <a href="https://github.com/himanshu931588-cmd/vero" target="_blank" rel="noopener" class="proj-btn proj-btn--outline">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Digital Rakshak (National Science Day Winner - Gold Card) -->
+        <article class="proj-frame proj-frame--award reveal" data-spotlight>
+          <div class="proj-spotlight" aria-hidden="true"></div>
+          <div class="proj-visual proj-visual--award" aria-hidden="true">
+            <div class="award-emblem">
+              <i class="fa-solid fa-trophy"></i>
+              <span>2<sup>ND</sup> POSITION</span>
+            </div>
+            <span class="award-ref">REF: NSD/28022026/PP-07</span>
+          </div>
+          <div class="proj-content">
+            <div class="proj-header">
+              <span class="proj-badge proj-badge--gold">NATIONAL AWARD // 02</span>
+              <span class="proj-status-pill proj-status-pill--gold"><i class="live-dot live-dot--gold"></i> Verified</span>
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">Digital Rakshak</h3>
+              <p class="proj-tagline">2nd Position &bull; National Science Day 2026</p>
+              <p class="proj-desc">
+                Award-winning applied science project centered on public safety and real-time defense.
+                Built with Vaidehi Gupta, Himanshu Mishra, and Shubham Kumar Singh under faculty mentorship.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Winner</span>
+                <span class="proj-tag">IoT Security</span>
+                <span class="proj-tag">Research</span>
+              </div>
+              <div class="proj-actions">
+                <button class="proj-btn proj-btn--gold" id="viewCertBtn">
+                  <i class="fa-solid fa-award"></i> Certificate
+                </button>
+                <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="proj-btn proj-btn--outline">
+                  <i class="fa-brands fa-linkedin"></i> Story
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- Project 2: KrishiAlert -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">AGRITECH // 02</span>
-            <span class="proj-status-dot" title="Production Ready"></span>
+        <article class="proj-frame reveal" data-spotlight>
+          <div class="proj-spotlight" aria-hidden="true"></div>
+          <div class="proj-visual proj-visual--radar" aria-hidden="true">
+            <div class="radar-ring radar-ring--1"></div>
+            <div class="radar-ring radar-ring--2"></div>
+            <div class="radar-sweep"></div>
+            <span class="radar-blip"></span>
+            <span class="viz-corner-label">SAT-TELEMETRY // LIVE</span>
           </div>
-          <div class="proj-body">
-            <h3 class="proj-title">KrishiAlert</h3>
-            <p class="proj-tagline">Satellite Geospatial Telemetry &amp; Farm Advisory</p>
-            <p class="proj-desc">
-              Connects real-time satellite thermal imaging to predict regional crop fire emergencies and deliver automated SMS 
-              alerts, helping rural farm communities protect critical agricultural yields.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Satellite APIs</span>
-              <span class="proj-tag">Supabase</span>
-              <span class="proj-tag">PostGIS</span>
-              <span class="proj-tag">Python</span>
+          <div class="proj-content">
+            <div class="proj-header">
+              <span class="proj-badge">AGRITECH // 03</span>
+              <span class="proj-status-dot" title="Production Ready"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/KrishiAlert" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Digital Rakshak (National Science Day Winner) -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge" style="color: var(--amber);">NATIONAL SCIENCE AWARD // 03</span>
-            <span class="proj-status-dot" style="background: var(--amber); box-shadow: 0 0 8px var(--amber);" title="2nd Position Award"></span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-title">Digital Rakshak</h3>
-            <p class="proj-tagline">2nd Position • National Science Day 2026</p>
-            <p class="proj-desc">
-              National award-winning applied science project centered on critical public safety and real-time defense. 
-              Engineered with teammates Vaidehi Gupta, Himanshu Mishra, and Shubham Kumar Singh under expert academic mentorship.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">National Winner</span>
-              <span class="proj-tag">IoT Security</span>
-              <span class="proj-tag">Research</span>
-              <span class="proj-tag">Team Project</span>
-            </div>
-            <div class="proj-actions">
-              <button class="proj-btn proj-btn--primary" id="viewCertBtn">
-                <i class="fa-solid fa-award"></i> Certificate
-              </button>
-              <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="proj-btn proj-btn--outline">
-                <i class="fa-brands fa-linkedin"></i> Story
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">KrishiAlert</h3>
+              <p class="proj-tagline">Satellite Geospatial Telemetry &amp; Advisory</p>
+              <p class="proj-desc">
+                Connects real-time satellite thermal imaging to predict regional crop fire emergencies and deliver automated SMS
+                alerts to protect critical agricultural yields.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Satellite APIs</span>
+                <span class="proj-tag">Supabase</span>
+                <span class="proj-tag">PostGIS</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/KrishiAlert" target="_blank" rel="noopener" class="proj-btn proj-btn--outline-accent">
+                  <i class="fa-brands fa-github"></i> View Repository <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Project 4: BaseGuard -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">CLOUD SECURITY // 04</span>
-            <span class="proj-status-dot"></span>
+        <article class="proj-frame reveal" data-spotlight>
+          <div class="proj-spotlight" aria-hidden="true"></div>
+          <div class="proj-visual proj-visual--shield" aria-hidden="true">
+            <div class="hex-grid"></div>
+            <i class="fa-solid fa-shield-halved shield-icon"></i>
+            <span class="viz-corner-label">POLICY-AS-CODE // IAM</span>
           </div>
-          <div class="proj-body">
-            <h3 class="proj-title">BaseGuard</h3>
-            <p class="proj-tagline">Policy-as-Code &amp; Cloud Infrastructure Defense</p>
-            <p class="proj-desc">
-              Automated defense framework scanning cloud IAM access vectors, enforcing least-privilege isolation, 
-              and locking down containerized pipelines against configuration drift.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Cloud Security</span>
-              <span class="proj-tag">Docker</span>
-              <span class="proj-tag">IAM Audit</span>
-              <span class="proj-tag">Python</span>
+          <div class="proj-content">
+            <div class="proj-header">
+              <span class="proj-badge">CLOUD SECURITY // 04</span>
+              <span class="proj-status-dot"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/baseguard" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">BaseGuard</h3>
+              <p class="proj-tagline">Policy-as-Code &amp; Cloud Defense</p>
+              <p class="proj-desc">
+                Automated defense framework scanning cloud IAM access vectors, enforcing least-privilege isolation,
+                and locking down containerized pipelines against drift.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Cloud Security</span>
+                <span class="proj-tag">Docker</span>
+                <span class="proj-tag">IAM Audit</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/baseguard" target="_blank" rel="noopener" class="proj-btn proj-btn--outline-accent">
+                  <i class="fa-brands fa-github"></i> View Repository <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Project 5: ATM Simulation -->
-        <div class="proj-frame">
-          <div class="proj-header">
-            <span class="proj-badge">FINTECH CORE // 05</span>
-            <span class="proj-status-dot"></span>
+        <article class="proj-frame reveal" data-spotlight>
+          <div class="proj-spotlight" aria-hidden="true"></div>
+          <div class="proj-visual proj-visual--code" aria-hidden="true">
+            <pre class="viz-code-snippet"><code><span class="c-dim">BEGIN TRANSACTION;</span>
+<span class="c-amber">VERIFY</span> token.mfa_hash;
+<span class="c-red">LOCK</span> account.ledger_row;
+<span class="c-dim">COMMIT // ACID OK</span></code></pre>
+            <span class="viz-corner-label">CORE LEDGER // ATOMIC</span>
           </div>
-          <div class="proj-body">
-            <h3 class="proj-title">ATM Engine</h3>
-            <p class="proj-tagline">Transaction Lifecycle &amp; Security Validation</p>
-            <p class="proj-desc">
-              Resilient banking simulation validating strict transactional atomicity, multi-factor credential handshake, 
-              and robust audit trail persistence under simulated concurrent loads.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Fintech</span>
-              <span class="proj-tag">ACID Transactions</span>
-              <span class="proj-tag">SQLite</span>
-              <span class="proj-tag">Python</span>
+          <div class="proj-content">
+            <div class="proj-header">
+              <span class="proj-badge">FINTECH CORE // 05</span>
+              <span class="proj-status-dot"></span>
             </div>
-            <div class="proj-actions">
-              <a href="https://github.com/himanshu931588-cmd/ATM_Simulation" target="_blank" rel="noopener" class="proj-btn proj-btn--primary">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
+            <div class="proj-body">
+              <h3 class="proj-title">ATM Engine</h3>
+              <p class="proj-tagline">Transaction Lifecycle &amp; Validation</p>
+              <p class="proj-desc">
+                Resilient banking simulation validating strict transactional atomicity, multi-factor credential handshakes,
+                and audit trail persistence under concurrent loads.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">ACID</span>
+                <span class="proj-tag">SQLite</span>
+                <span class="proj-tag">Python</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/himanshu931588-cmd/ATM_Simulation" target="_blank" rel="noopener" class="proj-btn proj-btn--outline-accent">
+                  <i class="fa-brands fa-github"></i> View Repository <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
