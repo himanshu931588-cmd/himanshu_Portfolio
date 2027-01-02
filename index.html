@@ -18,7 +18,7 @@
 
   <title>HIMANSHU — Cloud Architect · AI Specialist · Engineer</title>
   <meta name="description" content="Cinematic portfolio of Himanshu Mishra (@himanshu931588-cmd) — 2nd Year B.Tech CSE Student, Cloud Architect, AI/ML Specialist, and Open Source Collaborator.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#040406">
 
   <!-- Preload Fonts -->
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
   <!-- Google Fonts Fallback & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Oswald:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Oswald:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="css/style.css">
@@ -38,24 +38,83 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSJ7FL75"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <!-- Global Film Grain Texture -->
+  <!-- Global Film Grain & Vignette Overlays -->
   <div class="cinematic-grain-overlay" aria-hidden="true"></div>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
 
   <!-- =======================================================================
        0. Minimalist Cinematic Boot Screen
        ======================================================================= -->
   <div class="boot-veil" id="bootVeil" aria-label="System Initializing">
     <div class="boot-box">
-      <div class="boot-monogram">HM</div>
+      <div class="boot-monogram">
+        <span>H</span><span class="boot-monogram-accent">M</span>
+      </div>
       <div class="boot-track">
         <div class="boot-fill" id="bootFill"></div>
       </div>
       <div class="boot-meta">
-        <span>INITIALIZING</span>
+        <span>INITIALIZING PORTFOLIO</span>
         <span id="bootPercent">0%</span>
       </div>
     </div>
   </div>
+
+  <!-- Persistent Fixed Header Navigation -->
+  <header class="hdr" id="hdr">
+    <div class="hdr__progress" id="scrollProgress" aria-hidden="true"></div>
+    <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
+      <polyline id="hdrRulePath" points="0,84 2000,84" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <div class="hdr__left">
+      <a class="hdr__mark" href="#heroStage" aria-label="Himanshu, Home">
+        <span class="mark-word">HIMANSHU<span class="mark-dot">.</span></span>
+      </a>
+      <span class="hdr__div" aria-hidden="true"></span>
+      <p class="hdr__roles">
+        <span>Cloud Architect</span>
+        <span>AI / ML Specialist</span>
+        <span>Engineer</span>
+      </p>
+    </div>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        <li><a href="#heroStage" class="is-active">Home</a></li>
+        <li><a href="#universe">Universe</a></li>
+        <li><a href="#chrono">Timeline</a></li>
+        <li><a href="#projects">Works</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#fin">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__right">
+      <div class="hdr__meta">
+        <span>MMXXVI</span>
+        <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <button class="hdr__sound-btn" id="soundToggle" title="Toggle Cinematic Sound FX" aria-label="Sound Toggle" aria-pressed="false">
+        <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
+      </button>
+
+      <button class="hdr__burger" id="burgerBtn" aria-expanded="false" aria-label="Toggle Mobile Navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#heroStage" class="mobile-nav-link"><span class="drawer-idx">01</span> Home</a>
+    <a href="#universe" class="mobile-nav-link"><span class="drawer-idx">02</span> Technical Universe</a>
+    <a href="#chrono" class="mobile-nav-link"><span class="drawer-idx">03</span> Time Machine</a>
+    <a href="#projects" class="mobile-nav-link"><span class="drawer-idx">04</span> Featured Works</a>
+    <a href="#story" class="mobile-nav-link"><span class="drawer-idx">05</span> Literary Story</a>
+    <a href="#fin" class="mobile-nav-link"><span class="drawer-idx">06</span> Connect</a>
+  </nav>
 
   <!-- Screen-reader accessible title -->
   <h1 class="sr-only">Himanshu Mishra — Cloud Architect, AI/ML Specialist, 2nd Year Engineering Student. Welcome to my world.</h1>
