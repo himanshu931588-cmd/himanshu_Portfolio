@@ -207,103 +207,168 @@
     <div class="hero-spacer" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         Scene 02 — The Technical Universe (Interactive 3D Orbit)
+         Scene 02 — The Technical Universe
          ==================================================================== -->
     <section class="scene-section universe-section" id="universe" aria-labelledby="uniTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 02</p>
+      <div class="section-ambient section-ambient--crimson" aria-hidden="true"></div>
+
+      <header class="section-cinematic-hdr reveal">
+        <p class="section-scene-num"><span class="scene-line"></span>Scene 02<span class="scene-line"></span></p>
         <h2 class="section-scene-title" id="uniTitle">The Technical Universe</h2>
         <p class="section-scene-sub">Cloud · Machine Learning · Distributed Systems · Applied Forensics</p>
       </header>
 
+      <!-- Architectural KPI Strip -->
+      <div class="metrics-strip reveal">
+        <div class="metric-item">
+          <span class="metric-val">2<sup class="metric-sup">nd</sup></span>
+          <span class="metric-label">National Science Day &rsquo;26</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric-item">
+          <span class="metric-val">05<span class="metric-accent">+</span></span>
+          <span class="metric-label">Production Systems Shipped</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric-item">
+          <span class="metric-val">08</span>
+          <span class="metric-label">Core Engineering Domains</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric-item">
+          <span class="metric-val">2029</span>
+          <span class="metric-label">B.Tech CSE Cohort</span>
+        </div>
+      </div>
+
       <div class="universe-grid">
         <!-- Python -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #38bdf8;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-brands fa-python tech-card-icon" style="color: #38bdf8;"></i>
+            <span class="tech-icon-wrap"><i class="fa-brands fa-python tech-card-icon"></i></span>
             <span class="tech-card-idx">01 // CORE</span>
           </div>
           <h3 class="tech-card-name">Python 3</h3>
           <p class="tech-card-category">Language &amp; Runtime</p>
-          <p class="tech-card-desc">Advanced algorithmic modeling, asynchronous workers, PyTorch pipeline authoring, and forensic forensic telemetry parsing.</p>
-        </div>
+          <p class="tech-card-desc">Advanced algorithmic modeling, asynchronous workers, PyTorch pipeline authoring, and forensic telemetry parsing.</p>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Primary Stack</span>
+            <span class="tech-dots" aria-label="Proficiency 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          </div>
+        </article>
 
         <!-- Google Cloud Platform -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #f87171;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-brands fa-google tech-card-icon" style="color: #ea4335;"></i>
+            <span class="tech-icon-wrap"><i class="fa-brands fa-google tech-card-icon"></i></span>
             <span class="tech-card-idx">02 // CLOUD</span>
           </div>
           <h3 class="tech-card-name">Google Cloud</h3>
           <p class="tech-card-category">Infrastructure &amp; Scale</p>
-          <p class="tech-card-desc">BigQuery data intelligence, Compute Engine orchestration, serverless cloud workflows, IAM policies, and cloud cost governance.</p>
-        </div>
+          <p class="tech-card-desc">BigQuery data intelligence, Compute Engine orchestration, serverless cloud workflows, IAM policies, and cost governance.</p>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Cloud Architecture</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- PyTorch & TensorFlow -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #fb923c;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-solid fa-brain tech-card-icon" style="color: #ff6f00;"></i>
+            <span class="tech-icon-wrap"><i class="fa-solid fa-brain tech-card-icon"></i></span>
             <span class="tech-card-idx">03 // AI/ML</span>
           </div>
           <h3 class="tech-card-name">PyTorch &amp; TF</h3>
           <p class="tech-card-category">Deep Learning</p>
           <p class="tech-card-desc">Convolutional networks, attention mechanisms, synthetic artifact detection, and token confidence scoring in the Vero engine.</p>
-        </div>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Applied Research</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- Docker & Kubernetes -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #0ea5e9;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-brands fa-docker tech-card-icon" style="color: #0284c7;"></i>
+            <span class="tech-icon-wrap"><i class="fa-brands fa-docker tech-card-icon"></i></span>
             <span class="tech-card-idx">04 // DEVOPS</span>
           </div>
           <h3 class="tech-card-name">Docker &amp; K8s</h3>
           <p class="tech-card-category">Container Orchestration</p>
           <p class="tech-card-desc">Reproducible container builds, zero-downtime deployment topologies, microservice clustering, and isolated sandboxes.</p>
-        </div>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Deployment</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- Linux & Systems -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #facc15;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-brands fa-linux tech-card-icon" style="color: #facc15;"></i>
+            <span class="tech-icon-wrap"><i class="fa-brands fa-linux tech-card-icon"></i></span>
             <span class="tech-card-idx">05 // OS</span>
           </div>
           <h3 class="tech-card-name">Linux Systems</h3>
           <p class="tech-card-category">Kernel &amp; Shell</p>
-          <p class="tech-card-desc">POSIX architecture, automated bash scripting, systemd service management, kernel parameter optimization, and secure daemon hosting.</p>
-        </div>
+          <p class="tech-card-desc">POSIX architecture, automated bash scripting, systemd service management, kernel optimization, and secure daemon hosting.</p>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Systems Core</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- Supabase & PostgreSQL -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #3ecf8e;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-solid fa-database tech-card-icon" style="color: #3ecf8e;"></i>
+            <span class="tech-icon-wrap"><i class="fa-solid fa-database tech-card-icon"></i></span>
             <span class="tech-card-idx">06 // DATA</span>
           </div>
           <h3 class="tech-card-name">PostgreSQL</h3>
           <p class="tech-card-category">Relational &amp; Real-Time</p>
-          <p class="tech-card-desc">Geospatial postGIS indexing, row-level security (RLS), real-time replication streams for satellite telemetry in KrishiAlert.</p>
-        </div>
+          <p class="tech-card-desc">Geospatial PostGIS indexing, row-level security (RLS), and real-time replication streams powering satellite telemetry.</p>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Data Layer</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- OpenCV & Vision -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #c084fc;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-solid fa-eye tech-card-icon" style="color: #c084fc;"></i>
+            <span class="tech-icon-wrap"><i class="fa-solid fa-eye tech-card-icon"></i></span>
             <span class="tech-card-idx">07 // VISION</span>
           </div>
           <h3 class="tech-card-name">OpenCV</h3>
           <p class="tech-card-category">Computer Vision</p>
-          <p class="tech-card-desc">Facial landmark alignment, spectral frequency decomposition, deepfake artifact spatial mapping, and morphological processing.</p>
-        </div>
+          <p class="tech-card-desc">Facial landmark alignment, spectral frequency decomposition, deepfake artifact spatial mapping, and image forensics.</p>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Forensics</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
 
         <!-- BaseGuard Security -->
-        <div class="tech-monolith-card" data-tilt>
+        <article class="tech-monolith-card reveal" data-tilt style="--accent: #ff3b3f;">
+          <div class="tech-card-spotlight" aria-hidden="true"></div>
           <div class="tech-card-top">
-            <i class="fa-solid fa-shield-halved tech-card-icon" style="color: var(--ink-hot);"></i>
+            <span class="tech-icon-wrap"><i class="fa-solid fa-shield-halved tech-card-icon"></i></span>
             <span class="tech-card-idx">08 // SECURITY</span>
           </div>
           <h3 class="tech-card-name">BaseGuard</h3>
           <p class="tech-card-category">Cloud Defense</p>
           <p class="tech-card-desc">Automated policy-as-code enforcement, least-privilege credential vetting, and infrastructure vulnerability scanning.</p>
-        </div>
+          <div class="tech-card-foot">
+            <span class="tech-meter-label">Zero Trust</span>
+            <span class="tech-dots" aria-label="Proficiency 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+        </article>
       </div>
     </section>
 

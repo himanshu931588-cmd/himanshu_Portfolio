@@ -1180,35 +1180,96 @@ body {
 }
 
 /* ==========================================================================
-   Scene 02 — The Technical Universe (Interactive 3D Orbit)
+   Scene 02 — The Technical Universe
    ========================================================================== */
 .universe-section {
-  background: #050507;
-  overflow: hidden;
-  perspective: 1200px;
+  background: linear-gradient(180deg, #060609 0%, #040406 100%);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.85);
+}
+
+/* Architectural Metrics Strip */
+.metrics-strip {
+  max-width: 1280px;
+  margin: 0 auto clamp(34px, 5vh, 56px);
+  padding: clamp(20px, 2.5vw, 30px) clamp(16px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  background: rgba(12, 12, 17, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.metric-val {
+  font-family: var(--disp);
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--paper-bright);
+}
+
+.metric-sup {
+  font-family: var(--ui);
+  font-size: 0.45em;
+  color: var(--amber);
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.metric-accent {
+  color: var(--ink-hot);
+}
+
+.metric-label {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.metric-divider {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14), transparent);
 }
 
 .universe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
   max-width: 1280px;
   margin: 0 auto;
 }
 
 .tech-monolith-card {
+  --accent: #ff3b3f;
+  --mx: 50%;
+  --my: 50%;
   position: relative;
-  background: rgba(14, 14, 18, 0.75);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  padding: 1.75rem 1.4rem;
-  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, rgba(18, 18, 25, 0.85) 0%, rgba(9, 9, 13, 0.92) 100%);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.65rem 1.4rem 1.35rem;
+  transition: transform 0.22s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
   transform-style: preserve-3d;
   cursor: pointer;
   overflow: hidden;
 }
 
+/* Top hairline accent bar */
 .tech-monolith-card::before {
   content: '';
   position: absolute;
@@ -1216,69 +1277,137 @@ body {
   left: 0;
   right: 0;
   height: 2px;
-  background: transparent;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Cursor-tracking radial spotlight sheen */
+.tech-card-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.tech-monolith-card:hover .tech-card-spotlight {
+  opacity: 1;
 }
 
 .tech-monolith-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  border-color: rgba(222, 27, 28, 0.45);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(222, 27, 28, 0.2);
+  border-color: color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.78), 0 0 28px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .tech-monolith-card:hover::before {
-  background: var(--ink);
-  box-shadow: 0 0 12px var(--ink-hot);
+  opacity: 1;
 }
 
 .tech-card-top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1.25rem;
 }
 
+.tech-icon-wrap {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-monolith-card:hover .tech-icon-wrap {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
 .tech-card-icon {
-  font-size: 1.85rem;
-  color: var(--paper-bright);
-  transition: color var(--transition-fast), transform var(--transition-fast);
+  font-size: 1.45rem;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease-out);
 }
 
 .tech-monolith-card:hover .tech-card-icon {
-  color: var(--ink-hot);
   transform: scale(1.1);
 }
 
 .tech-card-idx {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   color: var(--dimmer);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
 }
 
 .tech-card-name {
   font-family: var(--disp);
-  font-size: 1.45rem;
-  letter-spacing: 0.05em;
+  font-size: 1.4rem;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--paper-bright);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
 .tech-card-category {
-  font-family: var(--ui);
-  font-size: 0.74rem;
-  letter-spacing: 0.22em;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 1rem;
+  color: var(--accent);
+  opacity: 0.85;
+  margin-bottom: 0.85rem;
 }
 
 .tech-card-desc {
   font-family: var(--ui);
-  font-size: 0.88rem;
-  color: #adadad;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #b8b6b2;
+  line-height: 1.52;
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.tech-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tech-meter-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.tech-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tech-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tech-dots i.on {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
 }
 
 /* ==========================================================================
