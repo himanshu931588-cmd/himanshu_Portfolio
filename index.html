@@ -732,22 +732,28 @@
          ==================================================================== -->
     <footer class="fin-section" id="fin" aria-labelledby="finTitle">
       <div class="fin-ember-backdrop" aria-hidden="true"></div>
+      <div class="fin-ring" aria-hidden="true"></div>
 
-      <header class="section-cinematic-hdr" style="margin-bottom: 2rem;">
-        <p class="section-scene-num">Scene 06</p>
+      <header class="section-cinematic-hdr reveal" style="margin-bottom: 1.5rem;">
+        <p class="section-scene-num"><span class="scene-line"></span>Scene 06<span class="scene-line"></span></p>
         <h2 class="section-scene-title" id="finTitle">Closing Monolith</h2>
         <p class="section-scene-sub">Connect · Build · Collaborate · Repeat</p>
       </header>
 
-      <div class="fin-wordmark-wrap">
+      <div class="availability-pill reveal">
+        <span class="live-dot live-dot--green"></span>
+        <span>Open to Internships, Hackathons &amp; Open-Source Collaborations</span>
+      </div>
+
+      <div class="fin-wordmark-wrap reveal">
         <h3 class="fin-wordmark">HIMANSHU</h3>
       </div>
 
-      <blockquote class="fin-quote">
+      <blockquote class="fin-quote reveal">
         &ldquo;I Love Tech and Tech Loves Me. Good Code Speaks For Itself.&rdquo;
       </blockquote>
 
-      <div class="fin-connect-strip">
+      <div class="fin-connect-strip reveal">
         <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="fin-connect-btn fin-connect-btn--primary">
           <i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn
         </a>
@@ -757,6 +763,9 @@
         <a href="mailto:himanshu931588@gmail.com" class="fin-connect-btn fin-connect-btn--secondary">
           <i class="fa-regular fa-envelope"></i> Send Email
         </a>
+        <button type="button" id="copyEmailBtn" class="fin-connect-btn fin-connect-btn--copy" title="Copy email address">
+          <i class="fa-regular fa-copy"></i> <span>Copy Email</span>
+        </button>
       </div>
 
       <div class="fin-bar">
@@ -771,6 +780,9 @@
     </footer>
   </main>
 
+  <!-- Toast Feedback -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
   <!-- =======================================================================
        Certificate Modal Lightbox
        ======================================================================= -->
@@ -778,7 +790,10 @@
     <div class="modal-backdrop" id="certModalBackdrop"></div>
     <div class="modal-box">
       <div class="modal-header">
-        <h4 class="modal-title">National Science Day 2026 Certificate</h4>
+        <div>
+          <span class="modal-kicker">Verified Credential &bull; Ref: NSD/28022026/PP-07</span>
+          <h4 class="modal-title">National Science Day 2026 Certificate</h4>
+        </div>
         <button class="modal-close-btn" id="closeCertBtn" aria-label="Close Modal">&times;</button>
       </div>
       <div class="modal-body">
