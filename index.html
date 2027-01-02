@@ -666,48 +666,62 @@
          Scene 05 — The Literary Nook (Passions Beyond Code)
          ==================================================================== -->
     <section class="scene-section story-section" id="story" aria-labelledby="storyTitle">
-      <header class="section-cinematic-hdr">
-        <p class="section-scene-num">Scene 05</p>
+      <div class="section-ambient section-ambient--warm" aria-hidden="true"></div>
+
+      <header class="section-cinematic-hdr reveal">
+        <p class="section-scene-num"><span class="scene-line"></span>Scene 05<span class="scene-line"></span></p>
         <h2 class="section-scene-title" id="storyTitle">The Art of Storytelling</h2>
         <p class="section-scene-sub">Hindi Literature · Human Depth · Creative Perspective</p>
       </header>
 
       <div class="story-grid">
-        <div class="story-photo-frame" id="bookshelfModalTrigger" title="Expand Bookshelf">
+        <button type="button" class="story-photo-frame reveal" id="bookshelfModalTrigger" aria-label="Expand Personal Bookshelf Photo">
           <img src="assets/hindi_novels.jpg" alt="Himanshu Mishra Hindi Novels and Bookshelf" class="story-photo-img">
           <div class="story-photo-overlay">
             <span><i class="fa-solid fa-bookmark"></i> Personal Bookshelf Collection</span>
+            <span class="story-expand-pill"><i class="fa-solid fa-expand"></i> View</span>
           </div>
-        </div>
+        </button>
 
-        <div class="story-content">
-          <h3>Beyond Algorithms: The Power of Hindi Prose</h3>
+        <div class="story-content reveal">
+          <span class="story-kicker">Beyond Algorithms</span>
+          <h3>The Power of Hindi Prose</h3>
           <p>
-            Great software engineering requires deep human empathy, patience, and perspective. Beyond technical architectures, 
+            Great software engineering requires deep human empathy, patience, and perspective. Beyond technical architectures,
             reading classical and modern Hindi literature provides emotional grounding and fuels creative intuition.
           </p>
 
           <div class="novels-list">
             <div class="novel-row">
-              <span class="novel-title">मुसाफ़िर कैफ़े (Musafir Cafe)</span>
+              <span class="novel-idx">01</span>
+              <span class="novel-title">मुसाफ़िर कैफ़े <span class="novel-en">(Musafir Cafe)</span></span>
               <span class="novel-author">दिव्य प्रकाश दुबे</span>
             </div>
             <div class="novel-row">
-              <span class="novel-title">अक्टूबर जंक्शन (October Junction)</span>
+              <span class="novel-idx">02</span>
+              <span class="novel-title">अक्टूबर जंक्शन <span class="novel-en">(October Junction)</span></span>
               <span class="novel-author">दिव्य प्रकाश दुबे</span>
             </div>
             <div class="novel-row">
+              <span class="novel-idx">03</span>
+              <span class="novel-title">यार, पापा <span class="novel-en">(Yaar, Papa)</span></span>
+              <span class="novel-author">दिव्य प्रकाश दुबे</span>
+            </div>
+            <div class="novel-row">
+              <span class="novel-idx">04</span>
               <span class="novel-title">दीवार में एक खिड़की रहती थी</span>
               <span class="novel-author">विनोद कुमार शुक्ल</span>
             </div>
             <div class="novel-row">
-              <span class="novel-title">Wings of Fire (अग्नि की उड़ान)</span>
+              <span class="novel-idx">05</span>
+              <span class="novel-title">Wings of Fire <span class="novel-en">(अग्नि की उड़ान)</span></span>
               <span class="novel-author">Dr. A.P.J. Abdul Kalam</span>
             </div>
           </div>
 
           <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener" class="cinematic-btn cinematic-btn--outline">
-            <i class="fa-brands fa-linkedin-in"></i> Discuss Literature on LinkedIn
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>Discuss Literature on LinkedIn</span>
           </a>
         </div>
       </div>
@@ -769,6 +783,25 @@
       </div>
       <div class="modal-body">
         <img src="assets/certificate_nsd2026.jpg" alt="National Science Day Certificate - 2nd Position - Himanshu Mishra" class="modal-cert-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Bookshelf Photo Lightbox
+       ======================================================================= -->
+  <div class="cinematic-modal" id="bookshelfModal" role="dialog" aria-modal="true" aria-label="Personal Bookshelf Collection">
+    <div class="modal-backdrop" id="bookshelfModalBackdrop"></div>
+    <div class="modal-box modal-box--narrow">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Scene 05 &bull; Literary Nook</span>
+          <h4 class="modal-title">Personal Bookshelf Collection</h4>
+        </div>
+        <button class="modal-close-btn" id="closeBookshelfBtn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img src="assets/hindi_novels.jpg" alt="Himanshu Mishra Hindi Novels and Bookshelf" class="modal-cert-img">
       </div>
     </div>
   </div>
