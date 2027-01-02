@@ -735,6 +735,23 @@ function initCopyEmail() {
   });
 }
 
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+
+  const toggle = () => {
+    btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.65);
+  };
+
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+
+  btn.addEventListener('click', () => {
+    audio.playChime(580, 0.035, 0.22);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 function initNavigation() {
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -790,5 +807,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initChronoEngine();
   initModals();
   initCopyEmail();
+  initBackToTop();
   initNavigation();
 });

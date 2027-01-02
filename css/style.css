@@ -2570,6 +2570,43 @@ body {
   justify-content: center;
 }
 
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: clamp(18px, 3vh, 30px);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(12, 12, 18, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--paper-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 180;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--ink-hot);
+  background: rgba(223, 29, 34, 0.2);
+  box-shadow: 0 12px 32px rgba(223, 29, 34, 0.35);
+}
+
 /* Toast Banner */
 .toast-banner {
   position: fixed;
