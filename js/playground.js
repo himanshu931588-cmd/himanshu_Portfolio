@@ -1,17 +1,17 @@
 /**
  * Vero Digital Content Authenticity Analyzer Simulation
- * Inspired by Himanshu Mishra's flagship project 'Vero' (@himanshu931588-cmd)
- * Provides real-time in-browser tokenization, forensic attention scoring, and synthetic/authentic classification.
+ * Inspired by Himanshu Mishra's flagship project 'Vero' (@himanshu931588-cmd).
+ * Provides safe, in-browser tokenization, heuristic attention scoring,
+ * softmax classification, and entity extraction using safe DOM APIs.
  */
 
-class AIPlayground {
+export class AIPlayground {
   constructor() {
     this.inputArea = document.getElementById('demo-input');
     this.runBtn = document.getElementById('run-inference-btn');
     this.tokensDisplay = document.getElementById('tokens-display');
     this.presetChips = document.querySelectorAll('.chip-btn');
 
-    this.sentimentResultCard = document.getElementById('sentiment-result-card');
     this.sentimentIcon = document.getElementById('sentiment-icon');
     this.sentimentLabel = document.getElementById('sentiment-label');
     this.sentimentConfidence = document.getElementById('sentiment-confidence');
@@ -27,22 +27,25 @@ class AIPlayground {
     this.entitiesTags = document.getElementById('entities-tags');
     this.timeBadge = document.getElementById('inference-time-badge');
 
-    // Forensic Authenticity Dictionaries
+    this.isScanning = false;
+    this.scanTimer = null;
+
     this.authenticMarkers = new Set([
-      'confirmed', 'official', 'verified', 'authentic', 'valid', 'satellite', 'sensors', 
-      'krishialert', 'equipment', 'dispatch', 'audit', 'genuine', 'human', 'session', 
-      'reduction', 'secure', 'ground', 'precision', 'balance', 'approved'
+      'confirmed', 'official', 'verified', 'authentic', 'valid', 'satellite', 'sensors',
+      'krishialert', 'equipment', 'dispatch', 'audit', 'genuine', 'human', 'session',
+      'reduction', 'secure', 'ground', 'precision', 'balance', 'approved', 'telemetry'
     ]);
 
     this.syntheticMarkers = new Set([
-      'fake', 'synthetic', 'leak', 'deepfake', 'generated', 'urgent', 'crashed', 
-      'artifacts', 'manipulated', 'hallucination', 'anomaly', 'spoofed', 'altered', 
-      'tampered', 'glitch', 'bot', 'unauthorized', 'clone'
+      'fake', 'synthetic', 'leak', 'deepfake', 'generated', 'urgent', 'crashed',
+      'artifacts', 'manipulated', 'hallucination', 'anomaly', 'spoofed', 'altered',
+      'tampered', 'glitch', 'bot', 'unauthorized', 'clone', 'voice'
     ]);
 
     this.forensicEntities = [
-      'krishialert', 'vero', 'satellite', 'sensors', 'atm', 'python', 'deepfake', 
-      'authenticity', 'synthetic', 'forensics', 'tensorflow', 'firebase', 'dispatch'
+      'krishialert', 'vero', 'satellite', 'sensors', 'telemetry', 'atm', 'python',
+      'deepfake', 'authenticity', 'synthetic', 'forensics', 'tensorflow', 'pytorch',
+      'firebase', 'supabase', 'dispatch', 'bot'
     ];
 
     this.init();
@@ -51,188 +54,234 @@ class AIPlayground {
   init() {
     if (!this.inputArea || !this.runBtn) return;
 
-    // Set initial text from active chip
     const activeChip = document.querySelector('.chip-btn.active');
-    if (activeChip) {
-      this.inputArea.value = activeChip.getAttribute('data-sample');
+    if (activeChip && activeChip.dataset.sample) {
+      this.inputArea.value = activeChip.dataset.sample;
     }
 
-    // Bind Run Button
-    this.runBtn.addEventListener('click', () => this.analyzeText());
+    this.runBtn.addEventListener('click', () => this.runScanWithFeedback());
 
-    // Bind Preset Chips
-    this.presetChips.forEach(chip => {
+    this.presetChips.forEach((chip) => {
       chip.addEventListener('click', () => {
-        this.presetChips.forEach(c => c.classList.remove('active'));
+        this.presetChips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        this.inputArea.value = chip.getAttribute('data-sample');
+        if (chip.dataset.sample) {
+          this.inputArea.value = chip.dataset.sample;
+        }
         this.analyzeText();
       });
     });
 
-    // Run initial inference
+    this.inputArea.addEventListener('input', () => {
+      this.presetChips.forEach((c) => c.classList.remove('active'));
+    });
+
+    // Run initial analysis so the modal opens pre-populated
     this.analyzeText();
+  }
+
+  runScanWithFeedback() {
+    if (this.isScanning) return;
+
+    const rawText = this.inputArea.value.trim();
+    if (!rawText) {
+      this.inputArea.focus();
+      this.setLatencyBadge('Enter sample text');
+      return;
+    }
+
+    this.isScanning = true;
+    this.runBtn.disabled = true;
+    this.runBtn.replaceChildren(
+      this.createIcon('fa-solid fa-spinner fa-spin'),
+      document.createTextNode(' Analyzing Latent Tokens...')
+    );
+
+    clearTimeout(this.scanTimer);
+    this.scanTimer = setTimeout(() => {
+      this.analyzeText();
+      this.runBtn.disabled = false;
+      this.isScanning = false;
+      this.runBtn.replaceChildren(
+        this.createIcon('fa-solid fa-bolt'),
+        document.createTextNode(' Run Forensic Scan')
+      );
+    }, 320);
+  }
+
+  createIcon(className) {
+    const icon = document.createElement('i');
+    icon.className = className;
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
+
+  setLatencyBadge(text) {
+    if (!this.timeBadge) return;
+    this.timeBadge.replaceChildren(
+      this.createIcon('fa-solid fa-stopwatch'),
+      document.createTextNode(` ${text}`)
+    );
   }
 
   analyzeText() {
     const rawText = this.inputArea.value.trim();
     if (!rawText) return;
 
-    // Simulate fast edge/cloud inference duration (9 - 18 ms)
-    const inferenceDuration = (Math.random() * 7 + 9.2).toFixed(1);
-    this.timeBadge.innerHTML = `<i class="fa-solid fa-stopwatch"></i> ${inferenceDuration} ms`;
-
-    // 1. Tokenize & simulate attention
-    this.renderTokens(rawText);
-
-    // 2. Score Authenticity & Anomaly distribution
+    const start = performance.now();
     const scores = this.calculateAuthenticity(rawText);
+    this.renderTokens(rawText);
     this.renderScores(scores);
-
-    // 3. Extract Technical Entities
     this.extractEntities(rawText);
+    const elapsed = (performance.now() - start + 0.4).toFixed(1);
+
+    this.setLatencyBadge(`${elapsed} ms`);
   }
 
   calculateAuthenticity(text) {
-    const words = text.toLowerCase().match(/\b[a-z0-9_-]+\b/g) || [];
+    const lower = text.toLowerCase();
+    const words = lower.match(/\b[a-z0-9_-]+\b/g) || [];
     let authScore = 0;
     let synthScore = 0;
 
-    words.forEach(w => {
-      if (this.authenticMarkers.has(w)) authScore += 2.2;
-      if (this.syntheticMarkers.has(w)) synthScore += 2.4;
-    });
-
-    if (text.toLowerCase().includes('krishialert') || text.toLowerCase().includes('satellite')) authScore += 2.0;
-    if (text.toLowerCase().includes('deepfake') || text.toLowerCase().includes('fake synthetic')) synthScore += 3.0;
-
-    // Base probabilities
-    let rawAuth = 0.2 + authScore;
-    let rawSynth = 0.2 + synthScore;
-    let rawNeu = 0.5;
-
-    if (authScore === 0 && synthScore === 0) {
-      rawNeu = 2.5;
+    for (const word of words) {
+      if (this.authenticMarkers.has(word)) authScore += 2.1;
+      if (this.syntheticMarkers.has(word)) synthScore += 2.3;
     }
 
-    // Softmax normalization
-    const expAuth = Math.exp(rawAuth);
-    const expSynth = Math.exp(rawSynth);
-    const expNeu = Math.exp(rawNeu);
+    if (lower.includes('krishialert') || lower.includes('satellite')) authScore += 1.6;
+    if (lower.includes('deepfake') || lower.includes('synthetic artifacts')) synthScore += 2.4;
+
+    const rawAuth = 0.25 + authScore;
+    const rawSynth = 0.25 + synthScore;
+    const rawNeu = authScore === 0 && synthScore === 0 ? 2.6 : 0.6;
+
+    const maxLogit = Math.max(rawAuth, rawSynth, rawNeu);
+    const expAuth = Math.exp(rawAuth - maxLogit);
+    const expSynth = Math.exp(rawSynth - maxLogit);
+    const expNeu = Math.exp(rawNeu - maxLogit);
     const sumExp = expAuth + expSynth + expNeu;
 
-    let pAuth = (expAuth / sumExp) * 100;
-    let pSynth = (expSynth / sumExp) * 100;
-    let pNeu = (expNeu / sumExp) * 100;
-
     return {
-      authentic: Math.min(99.6, Math.max(0.4, pAuth)).toFixed(1),
-      synthetic: Math.min(99.6, Math.max(0.4, pSynth)).toFixed(1),
-      neutral: Math.min(99.6, Math.max(0.4, pNeu)).toFixed(1)
+      authentic: Math.min(99.6, Math.max(0.4, (expAuth / sumExp) * 100)),
+      synthetic: Math.min(99.6, Math.max(0.4, (expSynth / sumExp) * 100)),
+      neutral: Math.min(99.6, Math.max(0.4, (expNeu / sumExp) * 100))
     };
   }
 
-  renderScores(scores) {
-    const auth = parseFloat(scores.authentic);
-    const synth = parseFloat(scores.synthetic);
-    const neu = parseFloat(scores.neutral);
+  renderScores({ authentic, synthetic, neutral }) {
+    const authStr = `${authentic.toFixed(1)}%`;
+    const neuStr = `${neutral.toFixed(1)}%`;
+    const synthStr = `${synthetic.toFixed(1)}%`;
 
-    this.scorePositive.textContent = `${auth}%`;
-    this.scoreNeutral.textContent = `${neu}%`;
-    this.scoreNegative.textContent = `${synth}%`;
+    if (this.scorePositive) this.scorePositive.textContent = authStr;
+    if (this.scoreNeutral) this.scoreNeutral.textContent = neuStr;
+    if (this.scoreNegative) this.scoreNegative.textContent = synthStr;
 
-    this.barPositive.style.width = `${auth}%`;
-    this.barNeutral.style.width = `${neu}%`;
-    this.barNegative.style.width = `${synth}%`;
+    if (this.barPositive) this.barPositive.style.width = authStr;
+    if (this.barNeutral) this.barNeutral.style.width = neuStr;
+    if (this.barNegative) this.barNegative.style.width = synthStr;
 
-    // Determine verdict
-    if (auth >= synth && auth >= neu) {
+    if (!this.sentimentLabel || !this.sentimentConfidence || !this.sentimentIcon) return;
+
+    this.sentimentIcon.classList.remove('is-synth', 'is-neutral');
+
+    if (authentic >= synthetic && authentic >= neutral) {
       this.sentimentLabel.textContent = 'Authentic & Verified Content';
-      this.sentimentConfidence.textContent = `${auth}%`;
-      this.sentimentIcon.innerHTML = '<i class="fa-solid fa-shield-check"></i>';
-      this.sentimentIcon.style.color = '#ffffff';
-      this.sentimentIcon.style.background = 'rgba(255, 255, 255, 0.15)';
-    } else if (synth > auth && synth >= neu) {
-      this.sentimentLabel.textContent = 'Synthetic / Deepfake Media Detected';
-      this.sentimentConfidence.textContent = `${synth}%`;
-      this.sentimentIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-      this.sentimentIcon.style.color = '#e4e4e7';
-      this.sentimentIcon.style.background = 'rgba(255, 255, 255, 0.12)';
+      this.sentimentConfidence.textContent = authStr;
+      this.sentimentIcon.replaceChildren(this.createIcon('fa-solid fa-shield-halved'));
+    } else if (synthetic > authentic && synthetic >= neutral) {
+      this.sentimentLabel.textContent = 'Synthetic / Deepfake Signal Detected';
+      this.sentimentConfidence.textContent = synthStr;
+      this.sentimentIcon.classList.add('is-synth');
+      this.sentimentIcon.replaceChildren(this.createIcon('fa-solid fa-triangle-exclamation'));
     } else {
-      this.sentimentLabel.textContent = 'Unverified / Neutral Digital Context';
-      this.sentimentConfidence.textContent = `${neu}%`;
-      this.sentimentIcon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
-      this.sentimentIcon.style.color = '#a1a1aa';
-      this.sentimentIcon.style.background = 'rgba(255, 255, 255, 0.08)';
+      this.sentimentLabel.textContent = 'Unverified / Neutral Context';
+      this.sentimentConfidence.textContent = neuStr;
+      this.sentimentIcon.classList.add('is-neutral');
+      this.sentimentIcon.replaceChildren(this.createIcon('fa-solid fa-circle-info'));
     }
+  }
+
+  createTokenPill(label, weight, variant = '') {
+    const pill = document.createElement('span');
+    pill.className = variant ? `token-pill ${variant}` : 'token-pill';
+
+    const weightSpan = document.createElement('span');
+    weightSpan.className = 'attn-weight';
+    weightSpan.textContent = weight;
+
+    pill.append(document.createTextNode(`${label} `), weightSpan);
+    return pill;
+  }
+
+  // Deterministic pseudo-weight per word so repeated scans stay consistent
+  tokenWeight(word, isImportant) {
+    let hash = 0;
+    for (let i = 0; i < word.length; i++) {
+      hash = (hash * 31 + word.charCodeAt(i)) & 0xffff;
+    }
+    const norm = (hash % 100) / 100;
+    return (isImportant ? 0.76 + norm * 0.22 : 0.14 + norm * 0.28).toFixed(2);
   }
 
   renderTokens(text) {
-    this.tokensDisplay.innerHTML = '';
+    if (!this.tokensDisplay) return;
+    const frag = document.createDocumentFragment();
+    frag.appendChild(this.createTokenPill('[CLS]', '0.94', 'is-special'));
+
     const words = text.split(/\s+/).slice(0, 18);
-    
-    // Always start with [CLS] token
-    const clsPill = document.createElement('span');
-    clsPill.className = 'token-pill';
-    clsPill.innerHTML = `[CLS] <span class="attn-weight">0.94</span>`;
-    this.tokensDisplay.appendChild(clsPill);
+    for (const word of words) {
+      if (!word) continue;
+      const clean = word.replace(/[^a-zA-Z0-9%_-]/g, '').toLowerCase();
+      const isImportant =
+        this.authenticMarkers.has(clean) ||
+        this.syntheticMarkers.has(clean) ||
+        this.forensicEntities.includes(clean);
 
-    words.forEach((word) => {
-      if (!word) return;
-      const cleanWord = word.replace(/[^a-zA-Z0-9%_-]/g, '');
-      const isImportant = this.authenticMarkers.has(cleanWord.toLowerCase()) || 
-                          this.syntheticMarkers.has(cleanWord.toLowerCase()) ||
-                          this.forensicEntities.includes(cleanWord.toLowerCase());
+      frag.appendChild(
+        this.createTokenPill(
+          word,
+          this.tokenWeight(clean || word, isImportant),
+          isImportant ? 'is-important' : ''
+        )
+      );
+    }
 
-      const weight = isImportant ? (Math.random() * 0.22 + 0.76).toFixed(2) : (Math.random() * 0.3 + 0.15).toFixed(2);
-      
-      const pill = document.createElement('span');
-      pill.className = 'token-pill';
-      if (isImportant) {
-        pill.style.borderColor = 'rgba(255, 255, 255, 0.5)';
-        pill.style.background = 'rgba(255, 255, 255, 0.15)';
-      }
-      pill.innerHTML = `${word} <span class="attn-weight">${weight}</span>`;
-      this.tokensDisplay.appendChild(pill);
-    });
-
-    const sepPill = document.createElement('span');
-    sepPill.className = 'token-pill';
-    sepPill.innerHTML = `[SEP] <span class="attn-weight">0.89</span>`;
-    this.tokensDisplay.appendChild(sepPill);
+    frag.appendChild(this.createTokenPill('[SEP]', '0.89', 'is-special'));
+    this.tokensDisplay.replaceChildren(frag);
   }
 
   extractEntities(text) {
-    this.entitiesTags.innerHTML = '';
-    const found = new Set();
+    if (!this.entitiesTags) return;
+    const found = new Map();
     const lower = text.toLowerCase();
 
-    this.forensicEntities.forEach(ent => {
-      if (lower.includes(ent)) {
-        found.add({ text: ent, type: 'entity-ai' });
+    for (const entity of this.forensicEntities) {
+      if (lower.includes(entity)) {
+        found.set(entity, { text: entity, type: 'entity-ai' });
       }
-    });
+    }
 
     const metricMatches = text.match(/(\d+(\.\d+)?(%|ms|fps|gb|x|k))/gi);
     if (metricMatches) {
-      metricMatches.slice(0, 3).forEach(m => {
-        found.add({ text: m, type: 'entity-metric' });
-      });
+      for (const metric of metricMatches.slice(0, 4)) {
+        found.set(metric.toLowerCase(), { text: metric, type: 'entity-metric' });
+      }
     }
 
     if (found.size === 0) {
-      found.add({ text: 'forensic-stream', type: 'entity-sys' });
+      found.set('forensic-stream', { text: 'forensic-stream', type: 'entity-sys' });
     }
 
-    found.forEach(item => {
+    const frag = document.createDocumentFragment();
+    for (const item of found.values()) {
       const tag = document.createElement('span');
       tag.className = `entity-tag ${item.type}`;
       tag.textContent = item.text;
-      this.entitiesTags.appendChild(tag);
-    });
+      frag.appendChild(tag);
+    }
+
+    this.entitiesTags.replaceChildren(frag);
   }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  window.playgroundInstance = new AIPlayground();
-});
